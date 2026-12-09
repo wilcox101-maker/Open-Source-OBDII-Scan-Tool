@@ -29,7 +29,6 @@ removed, open an issue and it will be done.
 | `community-db/livnitup-forscan-tutorial/` | Livnitup, "FORScan Tutorial" (Google Doc, updated 6/14/26) |
 | `community-db/ford-module-acronyms/` | "FORScan Programming Modules Acronyms-Abbreviations" community list (updated May-20-2019) |
 | `docs/GUIDE.md` (parts) | Adapted from Livnitup's "FORScan Tutorial" (credit in the guide) |
-| `docs/ford-data-parameters/` | A Ford data-parameter list supplied by the maintainer, 2026-11-16. Original publisher not recorded yet; treated as reference data, not GPL |
 
 Each folder's own `README.md` has the exact source link and date.
 
