@@ -266,6 +266,8 @@ Release builds are **unsigned** (SmartScreen "More info -> Run anyway"). See **C
 
 - **Licence:** GNU General Public License v3.0 or later ([`LICENSE`](LICENSE)), from 2026-12-08. Copyright (C) 2026 wilcox101-maker. This program comes with ABSOLUTELY NO WARRANTY; see the licence for details. Licence history under [Intended use and safety](#intended-use-and-safety).
 - **Commercial licence:** to build a closed-source or paid product on this code without the GPL's terms, ask for a separate commercial licence by opening an issue in this repository.
+- **Contributing:** [`CONTRIBUTING.md`](CONTRIBUTING.md), including the contributor licence agreement that keeps dual licensing possible.
+- **Third-party code and data:** [`THIRD-PARTY-NOTICES.md`](THIRD-PARTY-NOTICES.md) lists the shipped libraries, the community As-Built data and their sources.
 - **Trademarks:** OBDLink, Ford, F-150, FORScan, UCDS and other product names are trademarks of their respective owners. They are used only to say what this tool works with or is compared to. This project is not affiliated with or endorsed by any of them, and uses none of their logos.
 - **Community data:** Livnitup, f150forum.com and jdunk54nl (As-Built and PID data; see `community-db/`).
 - **Art:** the README banner and social preview are original pixel art with no fonts or third-party logos (`docs/assets/`). The app icon is the maintainer's artwork (`assets/icons`); the dashboard backgrounds are generated (`assets/backgrounds/PROVENANCE.txt`).

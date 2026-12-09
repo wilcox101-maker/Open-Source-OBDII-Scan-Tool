@@ -1,5 +1,7 @@
 # Dashboard Pop-out v0.6.0 Implementation Plan
 
+> **Historical (2026-10-29).** Written when the project was MIT-licensed. The project is now GPL-3.0-or-later ([`LICENSE`](../../../LICENSE)); licence statements below describe v0.6.0 only.
+
 > **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:subagent-driven-development (recommended) or superpowers:executing-plans to implement this plan task-by-task. Steps use checkbox (`- [ ]`) syntax for tracking.
 
 **Goal:** Ship the dashboard as one resizable pop-out window with material backgrounds and a per-gauge Analog/Digital face, in portable v0.6.0 zips.
