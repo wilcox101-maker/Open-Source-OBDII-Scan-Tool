@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="docs/assets/banner-cluster.svg" width="100%" alt="OBD-II Scan Tool: scan, diagnose, repair. A Windows app for Ford vehicles on OBDLink EX / MX+ adapters. The tach needle sweeps and the warning lamps bulb-check like a key-on.">
+  <img src="docs/assets/banner.svg" width="100%" alt="OBD-II Scan Tool: scan, diagnose, repair. A Windows app for Ford vehicles on OBDLink EX / MX+ adapters. The tach needle sweeps and the warning lamps bulb-check like a key-on.">
 </p>
 
 <p align="center">
