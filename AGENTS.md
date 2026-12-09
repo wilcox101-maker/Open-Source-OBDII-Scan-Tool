@@ -14,8 +14,8 @@ project detail lives in [`README.md`](README.md) and [`PLAN.md`](PLAN.md).
 
 ## Project facts
 - A Windows Scan / Diagnose / Repair (SDR) tool for OBDLink EX/MX+ (STN adapters); **Ford-only**,
-  priority vehicle the 2017 F-150. C#/.NET. Licence: PolyForm Noncommercial 1.0.0 — personal,
-  noncommercial use on your own Ford.
+  priority vehicle the 2017 F-150. C#/.NET. Licence: GPL-3.0-or-later (from 2026-12-08) — free and
+  open source; intended use is an owner working on their own Ford.
 
 ## Hard rules (README is authoritative)
 - **Personal use only, on a Ford Dale owns.** Not for other people's vehicles or shop use.

@@ -3,7 +3,7 @@ HISTORICAL: notes shipped with the v0.3.5 test build (2026-10-24). For current b
 OBDLink Diag - TEST BUILD v0.3.5 (win-x64 / win-arm64)  2026-10-24
 =======================================================
 UNSIGNED TEST BUILD. Compiled on Linux. v0.2.0-v0.2.2 were tested on Windows 11 Pro 24H2
-(Dale, demo mode); this v0.3.5 build has not been run on Windows yet. Real-vehicle testing is still pending.
+(maintainer, demo mode); this v0.3.5 build has not been run on Windows yet. Real-vehicle testing is still pending.
 Ford products only.
 
 WHICH ZIP? Almost every PC needs the x64 download: ObdLinkApp-test-win-x64-v0.3.5.zip

@@ -1,7 +1,7 @@
 # Dashboard pop-out — v0.6.0 design
 
 **Status:** Approved. This document is the implementation spec for version 0.6.0.
-**Product:** OBDLink Diag, the MIT-licensed portable Windows OBD app (C# / .NET 8 WPF) in Open-Source-OBDII-Scan-Tool. Dale Wilcox owns the project.
+**Product:** OBDLink Diag, the MIT-licensed portable Windows OBD app (C# / .NET 8 WPF) in Open-Source-OBDII-Scan-Tool. wilcox101-maker owns the project.
 **Baseline:** v0.5.2 (`ObdLink.App` `<Version>0.5.2</Version>`). This spec does not change that version. The implementation that follows this spec sets the version to 0.6.0.
 
 Standing product rules that this revision keeps: no installer; every write stays under the app `Data\` folder; American spelling (tire, aluminum, canceled); portable publish is win-x64 and ARM64 only.

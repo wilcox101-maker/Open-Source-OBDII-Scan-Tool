@@ -52,7 +52,7 @@ How to repeat:
 Also in v0.3.4: the **OSS (output shaft speed)** widget. Ford Mode 22 DID 1E13, raw/4 rpm, **UNVERIFIED** (no
 confirmed community DID was found for 6R80/10R80); tried on PCM 0x7E0 then TCM 0x7E1, remembering which answered.
 An older `Data\ford-enhanced-pids.json` gains only the new `oss` entry; deleted entries stay deleted.
-v0.4.0: BCM tire-pressure DIDs **2813-2816 are verified** by Dale. **1E13 stays UNVERIFIED.**
+v0.4.0: BCM tire-pressure DIDs **2813-2816 are verified** by the maintainer. **1E13 stays UNVERIFIED.**
 
 ## Checked, no change needed
 
@@ -63,7 +63,7 @@ v0.4.0: BCM tire-pressure DIDs **2813-2816 are verified** by Dale. **1E13 stays 
 - Writes: settings, logs, backups, firmware, vehicles and pids all go to `Data\` via `Paths`.
 - DEMO: the simulator is only reached through the DEMO port; v0.3.2 demo-profile guards are intact.
 
-## Open findings for Dale
+## Open findings for the maintainer
 
 - **F1 OSS DID is a guess.** Please check 1E13 with FORScan (look for OSS / OSS_SRC on PCM or TCM) and send the
   real DID; it is a one-line edit in `Data\ford-enhanced-pids.json`. Tire pressure DIDs 2813-2816 were verified in v0.4.0; this one was not.

@@ -6,7 +6,7 @@ One session with `obdcli proxy` between FORScan and the adapter fills the proced
 - [ ] Truck parked level, where it can sit for an hour. **Battery charger on** for the whole session (voltage drops abort procedures).
 - [ ] Laptop on mains power. **Wired OBDLink EX** (not the MX+).
 - [ ] Latest `obdcli` build (CI artifact `obdcli-win-x64-<sha>`); check `SHA256SUMS.txt`.
-- [ ] Baseline: in this app (or `obdcli dtcs --port COMx --module all > before.txt`), read DTCs of **all modules** and keep the file. Dale's truck already has some (PCM P0722, FCIM B1081, PBM C2005, PSCM U3003, SCCM B1380 + U2101), so only *new* codes count.
+- [ ] Baseline: in this app (or `obdcli dtcs --port COMx --module all > before.txt`), read DTCs of **all modules** and keep the file. The maintainer's truck already has some (PCM P0722, FCIM B1081, PBM C2005, PSCM U3003, SCCM B1380 + U2101), so only *new* codes count.
 - [ ] Smoke test first: `obdcli proxy --port COMx --log smoke.txt`, then in FORScan pick a **Wi-Fi / TCP adapter at 127.0.0.1:35000** and only read DTCs. If FORScan won't connect through the proxy, stop here (whether it accepts a TCP adapter on 127.0.0.1 is unverified).
 
 ## For every procedure

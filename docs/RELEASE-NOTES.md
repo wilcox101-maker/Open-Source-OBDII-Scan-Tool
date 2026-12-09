@@ -91,15 +91,15 @@ Internal: `Flash/FlashSet.cs` (`FlashSet.Check`, `FlashSetResult`); `tools/ObdCl
 **Module software vs the factory record, offline (W5 v1).** Built and unit-tested on Linux and by GitHub Actions on Windows; DEMO only. Source-available (PolyForm Noncommercial 1.0.0). Ford products only.
 
 - When **Identify vehicle** has read the modules and the vehicle's **factory .ab** (Motorcraft As-Built record) is loaded, the vehicle text now ends with a check of each module's **software / strategy (F188)**, **core assembly (F111)** and **assembly part number (F113)** against the record: how many match, and one line for each that **differs**, isn't in the record, or wasn't read. Serial numbers and the VIN are never compared.
-- It reports **differences only**. It doesn't say which version is newer or whether an update is available: on Dale's 2017 F-150 the record has PCM HL3A-14C204-**BDC** while the truck has **BDB**, and why is unknown. The line reads: *PCM (0x7E0): installed software / strategy (F188) differs from the factory record (installed HL3A-14C204-BDB, record BDC).*
+- It reports **differences only**. It doesn't say which version is newer or whether an update is available: on the maintainer's 2017 F-150 the record has PCM HL3A-14C204-**BDC** while the truck has **BDB**, and why is unknown. The line reads: *PCM (0x7E0): installed software / strategy (F188) differs from the factory record (installed HL3A-14C204-BDB, record BDC).*
 - **Offline**: compares two things you already have; nothing is downloaded. A "latest known calibration from Ford" check would need a redistributable source and isn't built.
 - Only runs when the .ab's VIN matches the identified vehicle (or either VIN is masked).
 
-Internal: `Vehicles/CalibrationCheck` (`Compare` for live `ModuleIdentity` lists and for FORScan profiles, `Report`, `CalibrationStatus`); `MainViewModel.DescribeProfile` appends the report. Tests `CalibrationCheckTests` (5) on Dale's redacted FORScan profile + factory .ab fixtures: one difference (PCM F188 BDB vs BDC), live-ID mapping, no direction words, no network code; rewording to "a newer calibration is available" fails them.
+Internal: `Vehicles/CalibrationCheck` (`Compare` for live `ModuleIdentity` lists and for FORScan profiles, `Report`, `CalibrationStatus`); `MainViewModel.DescribeProfile` appends the report. Tests `CalibrationCheckTests` (5) on the maintainer's redacted FORScan profile + factory .ab fixtures: one difference (PCM F188 BDB vs BDC), live-ID mapping, no direction words, no network code; rewording to "a newer calibration is available" fails them.
 
 ### Windows + truck verify
 1. **DEMO:** Identify vehicle, then Import downloaded .ab (any factory .ab): the vehicle text ends with "Software vs factory record (offline): …".
-2. **Truck (Phase 1, read-only):** Identify vehicle with Dale's factory .ab loaded: expect exactly one difference, PCM F188 installed BDB vs record BDC, and everything else matching.
+2. **Truck (Phase 1, read-only):** Identify vehicle with the maintainer's factory .ab loaded: expect exactly one difference, PCM F188 installed BDB vs record BDC, and everything else matching.
 
 ## v0.23.13
 
@@ -108,13 +108,13 @@ Internal: `Vehicles/CalibrationCheck` (`Compare` for live `ModuleIdentity` lists
 - The community FORScan guide for the 2015+ F-150 (Livnitup, https://docs.google.com/document/d/1-8dKaS_Spu4Zw4hV_CrKC4tLoP9G8yejqegF1wxIqxY/) says **FORScan can't back up or restore the IPMB** (Image Processing Module B: forward camera / lane keeping, 0x7B1) correctly. This app's IPMB backup/restore has never been tested either.
 - An As-Built **write or restore of the IPMB** now asks one more question and needs **IPMB** typed; anything else stops before the backup and the write.
 - A **backup** of the IPMB (single module or "all modules") adds a note: keep the file, but don't count on a restore giving back a working camera configuration.
-- Dale's 2017 F-150 has no IPMB in its 20-module list; this matters for other trucks.
+- The maintainer's 2017 F-150 has no IPMB in its 20-module list; this matters for other trucks.
 
 Internal: `AsBuiltWritePolicy.Ipmb / IpmbPhrase / IpmbSource / BackupNote`; `ExtraSteps` adds the IPMB step; `AsBuiltPageViewModel` shows `BackupNote` after single and batch backups. Tests: 2 in `AsBuiltWritePolicyTests` (removing the step fails one).
 
 ### Windows + truck verify
 1. **DEMO:** if the DEMO vehicle lists an IPMB: As-Built → IPMB → change a digit → Write: the IPMB step appears; Cancel → nothing written. Back up IPMB: the result shows the note.
-2. **Truck:** none (no IPMB on Dale's truck).
+2. **Truck:** none (no IPMB on the maintainer's truck).
 
 ## v0.23.12
 
@@ -163,13 +163,13 @@ Internal: `AsBuiltRangeException` (a `FormatException`), thrown by `AsBuiltAddre
 
 ### Windows + truck verify
 1. **DEMO / any PC:** As-Built → Import .abt with a file that has one line edited to block code `M4` (= block 100): the import succeeds, the summary says 1 line skipped, the event log names it.
-2. **Truck:** none (Dale's 2017 F-150 files have no block above 99).
+2. **Truck:** none (the maintainer's 2017 F-150 files have no block above 99).
 
 ## v0.23.9
 
 **Transmission reset goes to the PCM when there's no TCM (KB-R3).** Built and unit-tested on Linux and by GitHub Actions on Windows; DEMO only. Source-available (PolyForm Noncommercial 1.0.0). Ford products only.
 
-- The service-procedure catalog listed the transmission KAM / adaptive reset on the **TCM (0x7E1)**. Dale's 2017 F-150 3.5L has **no TCM**: FORScan lists 20 modules and the factory As-Built record has none, so the 6R80 is controlled by the PCM (our judgment from those files).
+- The service-procedure catalog listed the transmission KAM / adaptive reset on the **TCM (0x7E1)**. The maintainer's 2017 F-150 3.5L has **no TCM**: FORScan lists 20 modules and the factory As-Built record has none, so the 6R80 is controlled by the PCM (our judgment from those files).
 - A procedure can now name a **fallback module**. The transmission reset falls back to the **PCM (0x7E0)**. After a scan, if the TCM didn't answer, or isn't in this vehicle's module list, and the PCM is there, the Routines tab selects the PCM, and the card says why. It also says this is the PCM's transmission adaptive reset, not the PCM KAM reset. A TCM that answers keeps it. Before a scan the card says "Scan first".
 - The procedure is still **NeedsCapture** (no public identifiers), so it can't be run either way; this only makes sure it will target the right module once identifiers exist. Renamed "Transmission KAM reset / clear adaptive tables (TCM, or PCM without a TCM)".
 - `docs/SERVICE-PROCEDURES.md` shows the target and the fallback.
@@ -276,7 +276,7 @@ Internal: `Dtc/DtcSnapshot` (`TakeAsync`, `Format`, `Save` with write-through, n
 
 **BMS reset asks first.** Built and unit-tested on Linux and by GitHub Actions on Windows; DEMO only. Unsigned. Ford products only.
 
-- **Routines tab → Run procedure…** for "Battery Monitoring System (BMS) reset" now opens with one Yes/No question: **"Did you disconnect and re-connect battery recently?"** No (or closing the dialog) stops the run before the other confirmations and before anything is sent. Yes continues to the usual steps (when, conditions, typed UNVERIFIED). Dale, 2026-11-16: reset only after a real battery change, as one gated question.
+- **Routines tab → Run procedure…** for "Battery Monitoring System (BMS) reset" now opens with one Yes/No question: **"Did you disconnect and re-connect battery recently?"** No (or closing the dialog) stops the run before the other confirmations and before anything is sent. Yes continues to the usual steps (when, conditions, typed UNVERIFIED). The maintainer, 2026-11-16: reset only after a real battery change, as one gated question.
 - `docs/SERVICE-PROCEDURES.md` shows the question under the BMS reset ("Asked first").
 - Other procedures are unchanged (no question).
 
@@ -773,7 +773,7 @@ A plug-in runs inside the app with your user's rights. Only approve code you bui
 - `ObdLink.sln` replaces `ObdLink.slnx` so the build works with the .NET 8 SDK pinned in `global.json`.
 - GitHub Actions CI on Windows and Linux (`.github/workflows/ci.yml`).
 - Removed the remaining Dodge/Ram/Chrysler references from code comments and docs.
-- `docs/ROADMAP-FORSCAN-PARITY.md`: what it takes to reach FORScan-level features, in phases, and the decisions that need Dale.
+- `docs/ROADMAP-FORSCAN-PARITY.md`: what it takes to reach FORScan-level features, in phases, and the decisions that need the maintainer.
 
 ### Windows + truck verify
 1. DEMO: read block 01 of BCM, change one byte without retyping Check. Write is refused and names the line. Retype Check, write: the confirmation says "1 of N bytes change"; the result shows the backup path.
@@ -785,7 +785,7 @@ A plug-in runs inside the app with your user's rights. Only approve code you bui
 
 ## v0.6.0
 
-**Compiled on Linux. This build still needs a Windows pass** (steps below). v0.3.0 through v0.3.5 are **Windows-tested** (Dale confirmed). v0.4.0, v0.5.0, v0.5.1, and v0.5.2 still need that same Windows pass. The exe is still **unsigned**. Ford products only. Portable, no installer; x64 and ARM64. MIT license. Read-only is the default at every start. No firmware is bundled.
+**Compiled on Linux. This build still needs a Windows pass** (steps below). v0.3.0 through v0.3.5 are **Windows-tested** (maintainer confirmed). v0.4.0, v0.5.0, v0.5.1, and v0.5.2 still need that same Windows pass. The exe is still **unsigned**. Ford products only. Portable, no installer; x64 and ARM64. MIT license. Read-only is the default at every start. No firmware is bundled.
 
 **Download `ObdLinkApp-win-x64-v0.6.0.zip`** (normal Intel/AMD PCs: almost everyone). `ObdLinkApp-ARM64-only-v0.6.0.zip`: For Snapdragon/ARM Windows PCs only; most PCs need the x64 download. The ARM64 zip was built and was not run on ARM64 hardware.
 
@@ -818,7 +818,7 @@ Run these on Windows 10 version 1607 or later, or on Windows 11, using `ObdLinkA
 
 ## v0.5.2
 
-**Compiled on Linux. This build still needs a Windows pass** (steps below). v0.3.0 through v0.3.5 are **Windows-tested** (Dale confirmed). v0.4.0, v0.5.0, and v0.5.1 still need that same Windows pass. The exe is still **unsigned**. Ford products only. Portable, no installer; x64 and ARM64. MIT license. Read-only is the default at every start. No firmware is bundled.
+**Compiled on Linux. This build still needs a Windows pass** (steps below). v0.3.0 through v0.3.5 are **Windows-tested** (maintainer confirmed). v0.4.0, v0.5.0, and v0.5.1 still need that same Windows pass. The exe is still **unsigned**. Ford products only. Portable, no installer; x64 and ARM64. MIT license. Read-only is the default at every start. No firmware is bundled.
 
 **Download `ObdLinkApp-win-x64-v0.5.2.zip`** (normal Intel/AMD PCs: almost everyone). `ObdLinkApp-ARM64-only-v0.5.2.zip`: For Snapdragon/ARM Windows PCs only; most PCs need the x64 download.
 
@@ -845,7 +845,7 @@ The photographs were generated for this app and ship under the MIT license. They
 
 ## v0.5.1
 
-**Compiled on Linux. This build still needs a Windows pass** (steps below). v0.3.0 through v0.3.5 are **Windows-tested** (Dale confirmed). v0.4.0 and v0.5.0 still need that same Windows pass. The exe is still **unsigned**. Ford products only. Portable, no installer; x64 and ARM64. MIT license. Read-only is the default at every start. No firmware is bundled.
+**Compiled on Linux. This build still needs a Windows pass** (steps below). v0.3.0 through v0.3.5 are **Windows-tested** (maintainer confirmed). v0.4.0 and v0.5.0 still need that same Windows pass. The exe is still **unsigned**. Ford products only. Portable, no installer; x64 and ARM64. MIT license. Read-only is the default at every start. No firmware is bundled.
 
 **Download `ObdLinkApp-win-x64-v0.5.1.zip`** (normal Intel/AMD PCs: almost everyone). `ObdLinkApp-ARM64-only-v0.5.1.zip`: For Snapdragon/ARM Windows PCs only; most PCs need the x64 download.
 
@@ -862,7 +862,7 @@ Saved order, display, size, and the width you arranged at still go to `Data\sett
 
 ## v0.5.0
 
-**Compiled on Linux. This build still needs a Windows pass** (steps below). v0.3.0 through v0.3.5 are **Windows-tested** (Dale confirmed). v0.4.0 still needs that same Windows pass. The exe is still **unsigned**. Ford products only. Portable, no installer; x64 and ARM64. MIT license. Read-only is the default at every start. No firmware is bundled.
+**Compiled on Linux. This build still needs a Windows pass** (steps below). v0.3.0 through v0.3.5 are **Windows-tested** (maintainer confirmed). v0.4.0 still needs that same Windows pass. The exe is still **unsigned**. Ford products only. Portable, no installer; x64 and ARM64. MIT license. Read-only is the default at every start. No firmware is bundled.
 
 **Download `ObdLinkApp-win-x64-v0.5.0.zip`** (normal Intel/AMD PCs: almost everyone). `ObdLinkApp-ARM64-only-v0.5.0.zip`: For Snapdragon/ARM Windows PCs only; most PCs need the x64 download.
 
@@ -894,7 +894,7 @@ Saved order, display, size, and the width you arranged at still go to `Data\sett
 
 ## v0.4.0
 
-**Compiled on Linux. This build still needs a Windows pass** (steps below). v0.3.0 through v0.3.5 are **Windows-tested** (Dale confirmed). The exe is still **unsigned**. Ford products only. Portable, no installer; x64 and ARM64. MIT license. Read-only is the default at every start.
+**Compiled on Linux. This build still needs a Windows pass** (steps below). v0.3.0 through v0.3.5 are **Windows-tested** (maintainer confirmed). The exe is still **unsigned**. Ford products only. Portable, no installer; x64 and ARM64. MIT license. Read-only is the default at every start.
 
 **Download `ObdLinkApp-win-x64-v0.4.0.zip`** (normal Intel/AMD PCs: almost everyone). `ObdLinkApp-ARM64-only-v0.4.0.zip`: For Snapdragon/ARM Windows PCs only; most PCs need the x64 download.
 
@@ -906,7 +906,7 @@ Saved order, display, size, and the width you arranged at still go to `Data\sett
 
 **Dashboard backgrounds.** Wood grain, steel plate, mirror, onyx black, sports-car leather, carbon fiber, and brushed aluminum, or pick an image. The choice is stored in `Data\settings.json`. A custom image is copied into `Data\backgrounds` (PNG, JPEG, BMP, or GIF, 15 MB or smaller). Nothing is written outside `Data\`.
 
-**Tire pressure DIDs 2813-2816 are verified** (Dale, BCM 0x726, LF/RF/RR/LR). The dashboard no longer marks them UNVERIFIED. Output shaft speed DID **1E13 stays UNVERIFIED**.
+**Tire pressure DIDs 2813-2816 are verified** (maintainer, BCM 0x726, LF/RF/RR/LR). The dashboard no longer marks them UNVERIFIED. Output shaft speed DID **1E13 stays UNVERIFIED**.
 
 ### Windows verify
 
@@ -987,7 +987,7 @@ Also includes all v0.3.2 fixes (real COM port preferred over DEMO, read-only at 
 - **Rescans automatically** at startup (again ~1.5 s after the window opens, since FTDI ports can show up late) and whenever a USB device is plugged in or removed (WM_DEVICECHANGE), while not connected. Before, the list was only right after clicking Refresh.
 - **Remembers the last real port** that connected (`Adapter.LastPort` in `Data\settings.json`) and preselects it next time.
 - **Read-only is the default at every start.** "WRITES ENABLED" showed on a first real connection because a `ReadOnlyTestMode: false` saved earlier (e.g. while testing demo mode) carried over in `Data\settings.json`. Turning writes on now lasts for the current session only; the app logs a warning when it resets it.
-- EX detection confirmed for STN2231 (Dale's EX reports STN2231 v5.13.1); STN2230/2231/2232 are all treated as OBDLink EX.
+- EX detection confirmed for STN2231 (the maintainer's EX reports STN2231 v5.13.1); STN2230/2231/2232 are all treated as OBDLink EX.
 - **Manual COM entry**: type e.g. `COM4` next to Refresh and click **Use**.
 - **No ports found**: a yellow bar suggests installing the FTDI VCP driver and checking Device Manager → Ports (COM & LPT).
 - **DEMO MODE bar**: while connected to a DEMO adapter a yellow banner says all values are SIMULATED. The dashboard only polls the connected adapter, so without DEMO it never shows simulated values.
@@ -1015,7 +1015,7 @@ Also includes all v0.3.2 fixes (real COM port preferred over DEMO, read-only at 
 
 ## v0.3.0-test
 
-**Untested on Windows (new build).** Compiled on Linux. v0.2.0-v0.2.2 were tested on Windows 11 Pro 24H2 (demo mode) by Dale. The exe is still **unsigned**. Ford products only. Portable, no installer; Windows 10 1607+ / Windows 11, x64 and ARM64.
+**Untested on Windows (new build).** Compiled on Linux. v0.2.0-v0.2.2 were tested on Windows 11 Pro 24H2 (demo mode) by the maintainer. The exe is still **unsigned**. Ford products only. Portable, no installer; Windows 10 1607+ / Windows 11, x64 and ARM64.
 
 **Download `ObdLinkApp-test-win-x64-v0.3.0.zip`** (normal Intel/AMD PCs: almost everyone). `ObdLinkApp-ARM64-only-v0.3.0.zip`: For Snapdragon/ARM Windows PCs only; most PCs need the x64 download. Running it on an x64 PC gives "This app can't run on your PC". To check: Settings → System → About → System type ("x64-based processor" = x64 zip).
 
@@ -1029,7 +1029,7 @@ Also includes all v0.3.2 fixes (real COM port preferred over DEMO, read-only at 
   - A unit test fails the build if `MessageBox.Show(`, `ShowDialog()`, `InputBox` or `Process.Start(` appear anywhere else.
 - **Identify vehicle** button next to Connect in the header, on the Dashboard while not connected, and in the Vehicle menu (Ctrl+I).
 - **Keyboard shortcuts** for most tasks, shown in the menus and tooltips and listed under Help → Keyboard shortcuts (Shift+F1) and in the Guide. Diagnostics capture moved from Ctrl+Shift+D to **Ctrl+Alt+C**; Ctrl+Shift+D now reads DTCs from all modules. Shortcuts that would clash with typing are ignored while a text box or the console has focus. Clear DTCs and Write still ask first and are blocked in read-only mode. The menus have Alt access keys.
-- **Help → About** shows the version, git revision and build date, the MIT license, supported Windows, credits ("Built by OBDLink MX+ Windows App (Grok Bot) for Dale Wilcox"; community data from Livnitup, f150forum and jdunk54nl) and the GitHub link.
+- **Help → About** shows the version, git revision and build date, the MIT license, supported Windows, credits ("Built by OBDLink MX+ Windows App (Grok Bot) for wilcox101-maker"; community data from Livnitup, f150forum and jdunk54nl) and the GitHub link.
 - **Tools → Check adapter firmware** (Ctrl+Alt+F) runs the firmware check on demand.
 
 | Shortcut | Action |
@@ -1069,7 +1069,7 @@ Also includes all v0.3.2 fixes (real COM port preferred over DEMO, read-only at 
 
 ## v0.2.2-test
 
-**Tested on Windows 11 Pro 24H2 (demo mode)** by Dale. Compiled on Linux. The exe is still **unsigned**. Ford products only.
+**Tested on Windows 11 Pro 24H2 (demo mode)** by the maintainer. Compiled on Linux. The exe is still **unsigned**. Ford products only.
 
 **Supported Windows:** Windows 10 version 1607 (Anniversary Update) or later, or Windows 11; x64 (win-x64 zip) or ARM64 (win-arm64 zip). Windows 7, 8 and 8.1 are **not supported** (.NET 8 does not run there, so the exe will not start). **Portable, no installer:** unzip the folder and run OBDLinkDiag.exe; settings and data stay in the `Data` folder next to the exe.
 
@@ -1089,7 +1089,7 @@ Also includes all v0.3.2 fixes (real COM port preferred over DEMO, read-only at 
 
 ## v0.2.1-test
 
-**Tested on Windows 11 Pro 24H2 (demo mode)** by Dale. Compiled on Linux. Real-vehicle testing is still pending. The exe is still **unsigned**. Ford products only.
+**Tested on Windows 11 Pro 24H2 (demo mode)** by the maintainer. Compiled on Linux. Real-vehicle testing is still pending. The exe is still **unsigned**. Ford products only.
 
 - **As-Built workflow.**
   - The As-Built page has its own module picker. Each entry shows the acronym, full name, CAN address, bus, scan result and the date of the newest backup.
@@ -1121,7 +1121,7 @@ Also includes all v0.3.2 fixes (real COM port preferred over DEMO, read-only at 
 
 ## v0.2.0-test
 
-**UNTESTED ON WINDOWS.** Compiled on Linux. Earlier builds (v0.1.3/v0.1.4) were run and tested by Dale on Windows 11 Pro 24H2 in simulator/demo mode, but this build has not been run on Windows yet. Real-vehicle testing is still pending. The exe is still **unsigned**. Ford products only.
+**UNTESTED ON WINDOWS.** Compiled on Linux. Earlier builds (v0.1.3/v0.1.4) were run and tested by the maintainer on Windows 11 Pro 24H2 in simulator/demo mode, but this build has not been run on Windows yet. Real-vehicle testing is still pending. The exe is still **unsigned**. Ford products only.
 
 - **New window layout.** The window now has a menu bar (File, Edit, View, Vehicle, Tools, Settings, Help) and a left navigation rail with icons: Dashboard, Modules, DTCs, As-Built, Vehicle, Console, Logs, Guide, Settings. The header is slimmer and keeps only the port, connect/disconnect, status and the LINK/TX/RX/ERR LEDs.
 - **Shortcuts.** Ctrl+O opens a factory .ab file, F5 connects, Shift+F5 disconnects, Ctrl+Shift+D starts a diagnostics capture, Ctrl+F finds in the logs, Ctrl+L shows or hides the log panel, Ctrl+plus/minus/0 zoom, F11 toggles full screen and F1 opens the Guide.
@@ -1146,15 +1146,15 @@ Also includes all v0.3.2 fixes (real COM port preferred over DEMO, read-only at 
 
 ## v0.1.5-test
 
-**Tested on Windows 11 Pro 24H2 (demo mode); real-vehicle testing pending.** Dale ran and tested v0.1.3/v0.1.4 on Windows 11 Pro 24H2 in simulator/demo mode. The exe is still **unsigned**.
+**Tested on Windows 11 Pro 24H2 (demo mode); real-vehicle testing pending.** The maintainer ran and tested v0.1.3/v0.1.4 on Windows 11 Pro 24H2 in simulator/demo mode. The exe is still **unsigned**.
 
-- **Fix: exports and `.abt` files were saved outside the app folder.** In v0.1.4 the Save/Open dialogs had no `InitialDirectory`, so Windows offered its last-used/working folder (the parent of the app folder). Every dialog now starts in a `Data\` subfolder and the full chosen path is logged. Data paths themselves were correct: Dale's v0.1.4 log shows `data folder ...\ObdLinkApp-test-win-x64-v0.1.4\Data (portable)` and `Data migration: Moved 11 file(s)`.
+- **Fix: exports and `.abt` files were saved outside the app folder.** In v0.1.4 the Save/Open dialogs had no `InitialDirectory`, so Windows offered its last-used/working folder (the parent of the app folder). Every dialog now starts in a `Data\` subfolder and the full chosen path is logged. Data paths themselves were correct: the maintainer's v0.1.4 log shows `data folder ...\ObdLinkApp-test-win-x64-v0.1.4\Data (portable)` and `Data migration: Moved 11 file(s)`.
 - New `Data\exports\` (log exports), `Data\asbuilt\` (`.abt`, factory `.ab`) and `Data\vehicles\` (vehicle profiles). `crash.txt` next to the exe is now written only if `Data\logs` is not writable.
 - Static test: no source file uses `Environment.CurrentDirectory`/`Directory.GetCurrentDirectory`, and every file dialog sets `InitialDirectory`.
 - **Console command reference** on the Guide tab (syntax, examples, blocked services, NRC meanings); `help`/`?` prints it in the console, `cls` clears.
 - **Activity LEDs** in the header: LINK, TX, RX, ERR (timeout, NO DATA, `?`, 7F NRC). 120 ms hold (errors 600 ms), sampled every 30 ms; light/dark theme colors.
 - **Identify vehicle / scan new vehicle** (Vehicle tab, read-only): VIN via `09 02` (fallback `22 F190`), offline VIN decode (WMI, model year, Ford plant, check digit), opt-in online decode via NHTSA vPIC (10 s timeout, offline-safe, logged), HS-CAN + MS-CAN sweep 0x700-0x7E7 with `3E 00`, part-number DIDs F188/F111/F113/F124/F18C and DE00 presence. Saved to `Data\vehicles\<masked VIN>.json` and selectable in the Vehicle drop-down.
-- **App icon / logo** from Dale's artwork (assets/icons, 3 variants, multi-size .ico). The exe and window use variant 3 (legible at 16 px on light and dark taskbars). The header logo switches with the theme (black variant 1 on Light, yellow variant 2 on Dark), and you can override it with the small 1/2/3 picker in the header.
+- **App icon / logo** from the maintainer's artwork (assets/icons, 3 variants, multi-size .ico). The exe and window use variant 3 (legible at 16 px on light and dark taskbars). The header logo switches with the theme (black variant 1 on Light, yellow variant 2 on Dark), and you can override it with the small 1/2/3 picker in the header.
 - **Ford products only**: Identify vehicle checks the VIN's WMI against Ford Motor Co. brands (Ford, Lincoln, Mercury, incl. Ford trucks and Canada/Mexico/Europe/Australia/Brazil plants) and stops after the VIN read for anything else, with a "Ford products only" message in Events. No profile is saved and no modules are scanned.
 - **Motorcraft As-Built**: Ford's site needs a sign-in and captcha, so the button opens it in the browser and copies the VIN; **Import downloaded .ab** copies it into `Data\asbuilt` and links it to the profile.
 - Simulator: check-digit-valid demo VIN `1FTDEMX95HF000001`, synthetic part-number DIDs, and an MS-CAN-only demo module (ACM 0x727) for the identify flow.
