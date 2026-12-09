@@ -4,7 +4,7 @@
 
 <p align="center">
   <a href="https://github.com/wilcox101-maker/Open-Source-OBDII-Scan-Tool/actions/workflows/ci.yml"><img src="https://github.com/wilcox101-maker/Open-Source-OBDII-Scan-Tool/actions/workflows/ci.yml/badge.svg" alt="CI"></a>
-  &nbsp;<b>v0.23.20</b> on master &nbsp;·&nbsp; Windows 10 / 11 &nbsp;·&nbsp; Ford-only &nbsp;·&nbsp; source-available (PolyForm Noncommercial 1.0.0)
+  &nbsp;<b>v0.23.20</b> on master &nbsp;·&nbsp; Windows 10 / 11 &nbsp;·&nbsp; Ford-only &nbsp;·&nbsp; free and open source (GPL-3.0-or-later)
 </p>
 
 # OBD-II Scan Tool for Ford
@@ -43,8 +43,8 @@ Signing: the planned route is the free SignPath Foundation programme for open-so
 - **For personal use only, on a Ford vehicle you own.** The project is built and tested for an owner working on their own vehicle. It is not intended for servicing other people's vehicles or for commercial shop use.
 - **No security keys or algorithms are included, now or later.** Features that need UDS SecurityAccess (0x27) use a seed/key plug-in that you supply yourself (Settings → Security access; template in `tools/SeedKeyPluginSample`). The project never ships, collects or stores keys or algorithms.
 - **Never built:** airbag/pyrotechnic deployment routines and immobilizer (anti-theft) bypass.
-- **License:** from 2026-11-16 the code is under the **PolyForm Noncommercial License 1.0.0** (`LICENSE`): personal and other noncommercial use, changes and sharing under the same terms are allowed; commercial use is not. The source stays public, but this is no longer an OSI "open source" license. Copies obtained earlier under the previous MIT license keep that license.
-- **Your own vehicle:** the license allows personal, noncommercial use; "on your own Ford" is the intended use this project is built and tested for, not an extra license term.
+- **License:** from 2026-12-08 the code is free and open source under the **GNU General Public License v3.0 or later** (`LICENSE`). Anyone may use, study, change and share it; anyone who shares a changed version must share its source under the same licence, so this code and work built on it stay free. Licence history: MIT until 2026-11-16, then the PolyForm Noncommercial License 1.0.0 until 2026-12-08.
+- **Your own vehicle:** "on your own Ford" is the intended use this project is built and tested for, not a license term.
 
 ## Screenshots
 
@@ -264,7 +264,7 @@ Release builds are **unsigned** (SmartScreen "More info -> Run anyway"). See **C
 
 ## Licence, trademarks and credits
 
-- **Licence:** PolyForm Noncommercial License 1.0.0 ([`LICENSE`](LICENSE)) from 2026-11-16; copies obtained earlier under MIT keep that licence. Details under [Intended use and safety](#intended-use-and-safety).
+- **Licence:** GNU General Public License v3.0 or later ([`LICENSE`](LICENSE)), from 2026-12-08. Copyright (C) 2026 wilcox101-maker. This program comes with ABSOLUTELY NO WARRANTY; see the licence for details. Licence history under [Intended use and safety](#intended-use-and-safety).
 - **Trademarks:** OBDLink, Ford, F-150, FORScan, UCDS and other product names are trademarks of their respective owners. They are used only to say what this tool works with or is compared to. This project is not affiliated with or endorsed by any of them, and uses none of their logos.
 - **Community data:** Livnitup, f150forum.com and jdunk54nl (As-Built and PID data; see `community-db/`).
 - **Art:** the README banner and social preview are original pixel art with no fonts or third-party logos (`docs/assets/`). The app icon is the maintainer's artwork (`assets/icons`); the dashboard backgrounds are generated (`assets/backgrounds/PROVENANCE.txt`).
