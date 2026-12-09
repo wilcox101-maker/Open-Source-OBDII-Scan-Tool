@@ -1,16 +1,44 @@
-# OBDLink EX / MX+ Scan / Diagnose / Repair (SDR) tool for Ford (source-available, PolyForm Noncommercial)
+<p align="center">
+  <img src="docs/assets/banner-cluster.svg" width="100%" alt="OBD-II Scan Tool: scan, diagnose, repair. A Windows app for Ford vehicles on OBDLink EX / MX+ adapters. The tach needle sweeps and the warning lamps bulb-check like a key-on.">
+</p>
 
-A Windows **Scan / Diagnose / Repair (SDR)** tool for the **OBDLink EX** (USB) and **OBDLink MX+** (Bluetooth) STN-based adapters. It started as a diagnostic app and now covers all three steps:
+<p align="center">
+  <a href="https://github.com/wilcox101-maker/Open-Source-OBDII-Scan-Tool/actions/workflows/ci.yml"><img src="https://github.com/wilcox101-maker/Open-Source-OBDII-Scan-Tool/actions/workflows/ci.yml/badge.svg" alt="CI"></a>
+  &nbsp;<b>v0.23.20</b> on master &nbsp;·&nbsp; Windows 10 / 11 &nbsp;·&nbsp; Ford-only &nbsp;·&nbsp; source-available (PolyForm Noncommercial 1.0.0)
+</p>
 
-- **Scan:** find every module on HS-CAN, MS-CAN and HS-CAN2, read their identification, DTCs and live data, and watch the bus.
-- **Diagnose:** DTC status, freeze frames and extended data, OBD-II Mode 6 monitor results, charts, logging and triggers.
-- **Repair:** As-Built configuration with backup, read-back and undo; service procedures and routines; module flashing. Every repair feature stays behind write mode, which is off at every start.
+# OBD-II Scan Tool for Ford
 
-The app is **Ford-only**; the priority vehicle is the **2017 Ford F-150** (HS-CAN + MS-CAN, As-Built). It detects which adapter is connected and adjusts timeouts, buses and warnings to it. See `PLAN.md` for the original design.
+A Windows **Scan / Diagnose / Repair (SDR)** app for Ford vehicles, for the **OBDLink EX** (USB) and **OBDLink MX+** (Bluetooth) STN-based adapters. It detects which adapter is connected and adjusts timeouts, buses and warnings to it. The priority vehicle is the **2017 Ford F-150** (HS-CAN + MS-CAN, As-Built).
+
+**[Download](#download-and-run)** · **[Screenshots](#screenshots)** · **[What works today](#what-works-today)** · **[Intended use and safety](#intended-use-and-safety)** · **[Docs](#documentation)** · **[Build](#build)**
+
+| | What it does | Writes? |
+|---|---|---|
+| **Scan** | Find every module on HS-CAN, MS-CAN and HS-CAN2; read identification, DTCs and live data; watch the bus | No |
+| **Diagnose** | DTC status, freeze frames and extended data, OBD-II Mode 6 monitor results, charts, logging and triggers | Clear DTCs only, gated |
+| **Repair** | As-Built configuration with backup, read-back and undo; service procedures and routines; module flashing | Gated: write mode (off at every start), battery check, typed phrase |
+
+How far each feature has been checked on Windows and on a real truck is in [What works today](#what-works-today): most of it so far is tested in CI and the built-in DEMO simulator only.
 
 > ⚠ Writing module configuration or flashing a module can make a vehicle inoperable. Back up first, keep a battery maintainer connected, and use this at your own risk.
 
-## Intended use: personal, on your own Ford
+## Download and run
+
+**Supported Windows:** Windows 10 version 1607 (Anniversary Update) or later, or Windows 11; **x64: download `ObdLinkApp-win-x64-v<version>.zip` (almost all PCs).** Older test builds used the name `ObdLinkApp-test-win-x64-v<version>.zip`. `ObdLinkApp-ARM64-only-v<version>.zip` is for Snapdragon/ARM Windows PCs only; most PCs need the x64 download (check Settings → System → About → System type). Windows 7, 8 and 8.1 are **not supported** (.NET 8 does not run there, so the exe will not start). **Portable, no installer:** unzip the folder and run OBDLinkDiag.exe; settings and data stay in the `Data` folder next to the exe. There is no installer and none is planned.
+
+### Checking a download
+Builds are not code-signed yet, so Windows can't vouch for them. Since v0.22.3 every CI build (app, `obdcli` x64 and x86) carries a `SHA256SUMS.txt`, and the build log prints the hash of each `.exe` next to the commit it was built from. To check a download, in PowerShell inside the unzipped folder:
+
+```powershell
+Get-FileHash .\OBDLinkDiag.exe -Algorithm SHA256
+```
+
+The hash must match the line for that file in `SHA256SUMS.txt` **and** the one printed in the "SHA-256 checksums" step of the GitHub Actions run for that commit (the run log can't be changed after the fact; a file in a zip can). If either differs, don't run it.
+
+Signing: the planned route is the free SignPath Foundation programme for open-source projects (certificate issued to SignPath Foundation, signing only from this repository's CI). It needs an application by the repository owner; until then builds stay unsigned.
+
+## Intended use and safety
 
 - **For personal use only, on a Ford vehicle you own.** The project is built and tested for an owner working on their own vehicle. It is not intended for servicing other people's vehicles or for commercial shop use.
 - **No security keys or algorithms are included, now or later.** Features that need UDS SecurityAccess (0x27) use a seed/key plug-in that you supply yourself (Settings → Security access; template in `tools/SeedKeyPluginSample`). The project never ships, collects or stores keys or algorithms.
@@ -20,7 +48,7 @@ The app is **Ford-only**; the priority vehicle is the **2017 Ford F-150** (HS-CA
 
 ## Screenshots
 
-Real captures of v0.20.0 on Windows 11 (DLN-DALEW2), connected to the built-in **DEMO-EX** simulator: every value below is simulated, not from a vehicle.
+Real captures of v0.20.0 on a Windows 11 PC, connected to the built-in **DEMO-EX** simulator: every value below is simulated, not from a vehicle. (The status-bar data path is shown as `%LOCALAPPDATA%\OBDLinkDiag` for privacy.)
 
 **Main window: module scan.** The header shows the detected adapter (*OBDLink EX (simulated)*), battery voltage and the write state (*READ-ONLY TEST MODE* by default at every start). The left rail holds the pages: Modules, DTCs, Live Data, Bus Monitor, Routines, Flash, As-Built, Vehicle, Console, Logs, Guide, Settings.
 
@@ -58,13 +86,13 @@ View → **Dashboard** (Ctrl+Shift+G), **Dashboard 2** (Ctrl+Shift+2) and **Dash
 
 Engine, error handling and what is still UNVERIFIED for real Ford modules: `docs/FLASHING.md`. Check a real VBF offline first with `obdcli vbf-info --file x.vbf`.
 
-## What works today (v0.23.20, 2026-11-16)
+## What works today
 
-How far each area has been checked. **CI** = built and unit-tested by GitHub Actions on Windows and Linux (simulators only). **DEMO run** = run by hand on Windows against the built-in simulator. **Truck** = checked on Dale's 2017 F-150.
+How far each area has been checked. **CI** = built and unit-tested by GitHub Actions on Windows and Linux (simulators only). **DEMO run** = run by hand on Windows against the built-in simulator. **Truck** = checked on the maintainer's 2017 F-150.
 
 | Area | Since | Reads | Writes | Checked |
 |---|---|---|---|---|
-| Connect, EX / MX+ detection, DEMO simulators | v0.3.x | ✓ | — | Windows (v0.3.x, Dale), DEMO run (v0.20.0), CI |
+| Connect, EX / MX+ detection, DEMO simulators | v0.3.x | ✓ | — | Windows (v0.3.x, maintainer), DEMO run (v0.20.0), CI |
 | Module scan, vehicle ID grid, Mode 6 | v0.9.0 | ✓ | — | DEMO run (v0.20.0 screenshots), CI |
 | DTCs: all modules, details, freeze frame, clear | v0.8.0 | ✓ | clear (gated) | CI |
 | Live data browser, charts, replay, triggers | v0.10.0 / v0.12.0 | ✓ | — | CI |
@@ -72,7 +100,7 @@ How far each area has been checked. **CI** = built and unit-tested by GitHub Act
 | Dashboard write cards: routine 31, output hold 2F, DID write 2E with undo | v0.20.0–v0.22.2 | — | gated, typed phrase | Added on DEMO, not pressed; CI |
 | Bus monitor (HS / MS / HS2) | v0.13.0 | ✓ | — | CI |
 | Routines tab (31) | v0.11.0 | — | gated | CI |
-| As-Built: read, backup, compare, options by name, write + verify, history, undo, write journal + unfinished-write recovery, PCM/TCM extra confirmation | v0.6.1–v0.21.1 | ✓ | gated, backup first | Windows (v0.3.x, Dale); writes CI only |
+| As-Built: read, backup, compare, options by name, write + verify, history, undo, write journal + unfinished-write recovery, PCM/TCM extra confirmation | v0.6.1–v0.21.1 | ✓ | gated, backup first | Windows (v0.3.x, maintainer); writes CI only |
 | Module flashing (Flash tab, journaled engine, resume, keep-alive and lost-session recovery, SBL stage, security lockout hold, image checks) | v0.19.0–v0.22.0 | — | gated, typed FLASH | DEMO flash end to end (simulated module); never on a real module |
 | `obdcli` (read-only), J2534 devices, `vbf-info` | v0.17.0–v0.19.0 | ✓ | — | CI |
 | Seed/key plug-ins (user-supplied, none shipped) | v0.7.0 | — | — | CI |
@@ -92,17 +120,22 @@ Not built, by decision: airbag/pretensioner deployment routines (E200-E2FF) and 
 | `docs/ADAPTERS.md` | OBDLink EX / MX+ detection, buses, timeouts, other adapters |
 | `docs/CLI.md` | `obdcli` reference |
 | `docs/CAPTURE-CHECKLIST.md` | One-page checklist for a capture session (FORScan through `obdcli proxy`) |
+| `docs/F150-2017-FACTORY-ASBUILT.md` | The maintainer's 2017 F-150 factory As-Built file, decoded (VIN redacted) |
+| `docs/REAL-DATA-FINDINGS.md` | What real FORScan logs and reference files from the truck show |
 | `PLAN.md` | Original design plan (v0.1, historical) |
 
-## Status (v0.23.20 on master, 2026-11-16)
-- **On master:** v0.6.1 write-safety fixes, v0.7.0 seed/key plug-ins (none shipped), v0.8.0 DTC detail, v0.9.0 Mode 6 and module IDs, v0.10.0 live-data browser (read-only, services 01/22), v0.11.0 Routines tab (UDS 31 start/stop/results behind write mode, session keep-alive; airbag deployment and flashing routines always refused), v0.12.0 live-data charts, CSV replay and threshold triggers, v0.13.0 read-only bus monitor (HS/MS/HS2, per-ID rates and changed bits, CSV), v0.14.0 multi-PID OBD-II polling (up to 6 PIDs per request), v0.15.0 As-Built options by name (community sheet → grid → normal safe write), v0.16.0 As-Built change history and undo, v0.17.0 `obdcli` command line (read-only, `docs/CLI.md`), v0.18.0 J2534 pass-thru devices in `obdcli` (VCM II / Mongoose / clones; x86 build for 32-bit drivers), v0.19.0 Flash tab and journaled flash engine (EX and MX+, tested on a simulated module only; `docs/FLASHING.md`), v0.20.0 three dashboard pop-out windows with per-window layouts, layout export/import and gated write cards, v0.20.1 dashboard and dialog fixes found while taking the screenshots, v0.21.0 As-Built write journal and recovery of writes that did not finish (pulled adapter, crash, read-back mismatch), v0.21.1 PCM/TCM As-Built extra confirmation, v0.21.2 flash keep-alive during waits and lost-session recovery, v0.21.3 recovery-safe flash resume, v0.22.0 flash hardening (secondary bootloader stage, security lockout hold, image layout checks, reset back to the original software when a flash fails before the erase) and undo for dashboard DID write cards. Bus routing moved into Core (`ObdLink.Core.Modules.BusRouter`), the first step of splitting `MainViewModel`. Details: `docs/RELEASE-NOTES.md`.
-- **Not yet verified on the truck** since v0.6.0: every version from v0.6.1 on is built and unit-tested on Windows and Linux by CI only. Run each version's "Windows + truck verify" list before tagging a release.
-- **Latest tagged release:** v0.6.0.
-- **Ford data parameters:** `docs/ford-data-parameters/` lists 1,451 Ford live-data parameter names (PCM, TCM, ABS, GEM, 4x4, PATS, TPM, Airbag) with value ranges and descriptions, plus sensor reference tables. Reference only: no DIDs or scaling, so the app does not read them by name.
-- **UDS reference:** `docs/ENHANCED-UDS.md`: Ford module addresses, the services the tool sends (and which are gated), identification and As-Built DIDs, built-in enhanced PIDs, routine ranges, refusals and NRCs. Generated from the code and checked by a test, so it matches what the app does.
-- **Next:** run the v0.19.0 / v0.20.x Windows checks (DEMO first), MainViewModel split, J2534 in the app. Plan and gaps: `docs/ROADMAP-FORSCAN-PARITY.md`.
+## Build
+```
+dotnet build ObdLink.sln          # .NET 8 SDK. Windows: everything. Linux: Core + tests + App (EnableWindowsTargeting) compile
+dotnet test tests/ObdLink.Core.Tests
+```
+On Windows, choose **DEMO (simulated)** in the Port box to try the UI without an adapter.
 
-## Layout
+Every push and pull request is built and tested on Windows and Linux by GitHub Actions (`.github/workflows/ci.yml`). The Windows job also uploads an unsigned `win-x64` build as an artifact for hands-on testing.
+
+Roadmap toward FORScan-level features: `docs/ROADMAP-FORSCAN-PARITY.md`.
+
+### Source layout
 ```
 ObdLink.sln
 src/ObdLink.Core          transport, ELM/STN, ISO-TP, UDS, OBD-II (incl. Mode 6), modules + bus routing, As-Built, DTCs, live data, safety, seed/key plug-in loader, logging
@@ -116,27 +149,23 @@ community-db/             community As-Built feature data (JSON + schema)
 docs/                     release notes, roadmap, audits
 ```
 
-## Build
-```
-dotnet build ObdLink.sln          # .NET 8 SDK. Windows: everything. Linux: Core + tests + App (EnableWindowsTargeting) compile
-dotnet test tests/ObdLink.Core.Tests
-```
-On Windows, choose **DEMO (simulated)** in the Port box to try the UI without an adapter.
+## Project status
 
-Every push and pull request is built and tested on Windows and Linux by GitHub Actions (`.github/workflows/ci.yml`). The Windows job also uploads an unsigned `win-x64` build as an artifact for hands-on testing.
+- **On master:** v0.6.1 write-safety fixes, v0.7.0 seed/key plug-ins (none shipped), v0.8.0 DTC detail, v0.9.0 Mode 6 and module IDs, v0.10.0 live-data browser (read-only, services 01/22), v0.11.0 Routines tab (UDS 31 start/stop/results behind write mode, session keep-alive; airbag deployment and flashing routines always refused), v0.12.0 live-data charts, CSV replay and threshold triggers, v0.13.0 read-only bus monitor (HS/MS/HS2, per-ID rates and changed bits, CSV), v0.14.0 multi-PID OBD-II polling (up to 6 PIDs per request), v0.15.0 As-Built options by name (community sheet → grid → normal safe write), v0.16.0 As-Built change history and undo, v0.17.0 `obdcli` command line (read-only, `docs/CLI.md`), v0.18.0 J2534 pass-thru devices in `obdcli` (VCM II / Mongoose / clones; x86 build for 32-bit drivers), v0.19.0 Flash tab and journaled flash engine (EX and MX+, tested on a simulated module only; `docs/FLASHING.md`), v0.20.0 three dashboard pop-out windows with per-window layouts, layout export/import and gated write cards, v0.20.1 dashboard and dialog fixes found while taking the screenshots, v0.21.0 As-Built write journal and recovery of writes that did not finish (pulled adapter, crash, read-back mismatch), v0.21.1 PCM/TCM As-Built extra confirmation, v0.21.2 flash keep-alive during waits and lost-session recovery, v0.21.3 recovery-safe flash resume, v0.22.0 flash hardening (secondary bootloader stage, security lockout hold, image layout checks, reset back to the original software when a flash fails before the erase) and undo for dashboard DID write cards. Bus routing moved into Core (`ObdLink.Core.Modules.BusRouter`), the first step of splitting `MainViewModel`. Details: `docs/RELEASE-NOTES.md`.
+- **Not yet verified on the truck** since v0.6.0: every version from v0.6.1 on is built and unit-tested on Windows and Linux by CI only. Run each version's "Windows + truck verify" list before tagging a release.
+- **Latest tagged release:** v0.6.0.
+- **Ford data parameters:** `docs/ford-data-parameters/` lists 1,451 Ford live-data parameter names (PCM, TCM, ABS, GEM, 4x4, PATS, TPM, Airbag) with value ranges and descriptions, plus sensor reference tables. Reference only: no DIDs or scaling, so the app does not read them by name.
+- **UDS reference:** `docs/ENHANCED-UDS.md`: Ford module addresses, the services the tool sends (and which are gated), identification and As-Built DIDs, built-in enhanced PIDs, routine ranges, refusals and NRCs. Generated from the code and checked by a test, so it matches what the app does.
+- **Next:** run the v0.19.0 / v0.20.x Windows checks (DEMO first), MainViewModel split, J2534 in the app. Plan and gaps: `docs/ROADMAP-FORSCAN-PARITY.md`.
 
-Roadmap toward FORScan-level features: `docs/ROADMAP-FORSCAN-PARITY.md`.
+<details>
+<summary><b>Tested platforms</b>: every build and how it was checked</summary>
 
-## Supported Windows / portable
-
-**Supported Windows:** Windows 10 version 1607 (Anniversary Update) or later, or Windows 11; **x64: download `ObdLinkApp-win-x64-v<version>.zip` (almost all PCs).** Older test builds used the name `ObdLinkApp-test-win-x64-v<version>.zip`. `ObdLinkApp-ARM64-only-v<version>.zip` is for Snapdragon/ARM Windows PCs only; most PCs need the x64 download (check Settings → System → About → System type). Windows 7, 8 and 8.1 are **not supported** (.NET 8 does not run there, so the exe will not start). **Portable, no installer:** unzip the folder and run OBDLinkDiag.exe; settings and data stay in the `Data` folder next to the exe. There is no installer and none is planned.
-
-## Tested platforms
 | Platform | Build | Mode | Result |
 |---|---|---|---|
-| Windows 11 Pro 24H2 (x64) | v0.1.3-test, v0.1.4-test | Simulator / demo (DEMO-MX+, DEMO-EX) | Run and tested by Dale |
-| Windows 11 Pro 24H2 (x64) | v0.2.0-test, v0.2.1-test, v0.2.2-test | Simulator / demo | Run and tested by Dale |
-| Windows | v0.3.0 through v0.3.5 | Windows-tested by Dale | **Windows-tested** (Dale confirmed) |
+| Windows 11 Pro 24H2 (x64) | v0.1.3-test, v0.1.4-test | Simulator / demo (DEMO-MX+, DEMO-EX) | Run and tested by the maintainer |
+| Windows 11 Pro 24H2 (x64) | v0.2.0-test, v0.2.1-test, v0.2.2-test | Simulator / demo | Run and tested by the maintainer |
+| Windows | v0.3.0 through v0.3.5 | Windows-tested by the maintainer | **Windows-tested** (maintainer confirmed) |
 | Windows | v0.4.0 | - | New build; verify on Windows (see release notes) |
 | Windows | v0.5.0 | - | New build; verify on Windows (see release notes) |
 | Windows | v0.5.1 | - | New build; verify on Windows (dashboard drag-to-reorder; see release notes) |
@@ -156,7 +185,7 @@ Roadmap toward FORScan-level features: `docs/ROADMAP-FORSCAN-PARITY.md`.
 | Windows | v0.17.0 | CI (windows-latest) build + unit tests | obdcli command line; verify on Windows and the truck (see v0.17.0 release notes) |
 | Windows | v0.18.0 | CI (windows-latest) build + unit tests | J2534 devices in obdcli; verify with a J2534 device (see v0.18.0 release notes) |
 | Windows | v0.19.0 | CI (windows-latest) build + unit tests | Flash tab; DEMO flash + truck preflight only (see v0.19.0 release notes) |
-| Windows 11 (DLN-DALEW2) | v0.20.0 | DEMO-EX, driven by automation for the README screenshots | Module scan, three dashboard windows, write cards added (not pressed), DEMO flash end to end. Not a full v0.20.0 verify pass |
+| Windows 11 | v0.20.0 | DEMO-EX, driven by automation for the README screenshots | Module scan, three dashboard windows, write cards added (not pressed), DEMO flash end to end. Not a full v0.20.0 verify pass |
 | Windows | v0.21.2 | CI (windows-latest) build + unit tests | Flash keep-alive during waits, lost-session recovery (see v0.21.2 release notes) |
 | Windows | v0.21.3 | CI (windows-latest) build + unit tests | Flash resume reaches a stuck bootloader, no re-flash of a finished module, backup on resume (see v0.21.3 release notes) |
 | Windows | v0.22.0 | CI (windows-latest) build + unit tests | Flash SBL stage, security lockout hold, reset back after an early failure, image checks; write-card undo (see v0.22.0 release notes) |
@@ -184,22 +213,15 @@ Roadmap toward FORScan-level features: `docs/ROADMAP-FORSCAN-PARITY.md`.
 | Windows | v0.23.18 | CI (windows-latest) build + unit tests | As-Built backups flushed to disk and read back before a write, never overwritten; Last backup finds pre-write/pre-flash backups (see v0.23.18 release notes) |
 | Windows | v0.23.19 | CI (windows-latest) build + unit tests | a negative response for another service is never reported as the current request's error (see v0.23.19 release notes) |
 | Windows | v0.23.20 | CI (windows-latest) build + unit tests | a stray reply during an As-Built write or restore settles with a read-back (corrects v0.23.19) (see v0.23.20 release notes) |
-| Real vehicle (2017 F-150, OBDLink MX+/EX) | TPMS DIDs 2813-2816 | Read | Verified by Dale. OSS DID 1E13 is still UNVERIFIED |
+| Real vehicle (2017 F-150, OBDLink MX+/EX) | TPMS DIDs 2813-2816 | Read | Verified by the maintainer. OSS DID 1E13 is still UNVERIFIED |
 
-Release builds are **unsigned** (SmartScreen "More info -> Run anyway"). See **Checking a download** below. v0.2.0-v0.2.2 were tested on Windows 11 Pro 24H2 (demo mode) by Dale. v0.3.0-v0.3.5 are Windows-tested (Dale confirmed). v0.4.0, v0.5.0, v0.5.1, v0.5.2, and v0.6.0 are compiled on Linux and still need the Windows checks in the release notes. The v0.6.0 checks are in `docs/RELEASE-NOTES.md` under **v0.6.0**.
+Release builds are **unsigned** (SmartScreen "More info -> Run anyway"). See **Checking a download** below. v0.2.0-v0.2.2 were tested on Windows 11 Pro 24H2 (demo mode) by the maintainer. v0.3.0-v0.3.5 are Windows-tested (maintainer confirmed). v0.4.0, v0.5.0, v0.5.1, v0.5.2, and v0.6.0 are compiled on Linux and still need the Windows checks in the release notes. The v0.6.0 checks are in `docs/RELEASE-NOTES.md` under **v0.6.0**.
 
-### Checking a download
-Builds are not code-signed yet, so Windows can't vouch for them. Since v0.22.3 every CI build (app, `obdcli` x64 and x86) carries a `SHA256SUMS.txt`, and the build log prints the hash of each `.exe` next to the commit it was built from. To check a download, in PowerShell inside the unzipped folder:
+</details>
 
-```powershell
-Get-FileHash .\OBDLinkDiag.exe -Algorithm SHA256
-```
+<details>
+<summary><b>Verified facts and sources</b></summary>
 
-The hash must match the line for that file in `SHA256SUMS.txt` **and** the one printed in the "SHA-256 checksums" step of the GitHub Actions run for that commit (the run log can't be changed after the fact; a file in a zip can). If either differs, don't run it.
-
-Signing: the planned route is the free SignPath Foundation programme for open-source projects (certificate issued to SignPath Foundation, signing only from this repository's CI). It needs an application by the repository owner; until then builds stay unsigned.
-
-## Verified facts and sources
 | Item | Value | Source |
 |---|---|---|
 | STN HS-CAN ISO 15765 11-bit 500k | `STP 33` (29-bit: 34) | OBDLink Family Reference & Programming Manual (FRPM), "OBD Protocol ST Commands"; OBDLink MX Protocol Commands sheet (scantool.net/downloads/118) |
@@ -210,7 +232,11 @@ Signing: the planned route is the free SignPath Foundation programme for open-so
 
 **Brief discrepancy:** the task brief said "STP 53 (HS-CAN) / STP 54 (MS-CAN)". That's wrong according to the FRPM: 53 and 54 are both MS-CAN (11-bit and 29-bit). HS-CAN is 33. The presets can be changed in `BusProfile`.
 
-## Unverified / stubbed (see code comments marked [UNVERIFIED]/[STUB]/[TODO])
+</details>
+
+<details>
+<summary><b>Unverified / stubbed</b> (code comments marked [UNVERIFIED] / [STUB] / [TODO])</summary>
+
 - As-Built block → UDS DID mapping `0xDE00 + (block-1)` and 5 data bytes per line come from community convention. Confirm both with a capture before writing.
 - F-150 2017 module addresses and bus assignments come from community reports (each row has a `Confidence`). The scanner probes both buses.
 - Multi-frame transmit uses host-side ISO-TP with `ATCAF0`. It hasn't been timed on real MX+ hardware over Bluetooth.
@@ -219,7 +245,11 @@ Signing: the planned route is the free SignPath Foundation programme for open-so
 - The DTC DB is a small stub of SAE generic titles.
 - The battery threshold of 12.5 V is a project default, not an OEM specification.
 
-## History: v0.1.1 additions
+</details>
+
+<details>
+<summary><b>History: v0.1.1 additions</b></summary>
+
 - **Logging.** The bottom panel has Events, Messages, and Adapter traffic tabs, each with filter, search, copy, and export (.txt/.csv; VINs redacted by default). Rolling files go to `Data\logs` next to the exe (portable; falls back to `%LOCALAPPDATA%\OBDLinkDiag` if the app folder is read-only) (`events-`, `app-`, and `traffic-YYYYMMDD.log`) and are included in the Diagnostics capture zip.
 - **Module names.** Full names come from `community-db/ford-module-acronyms` (74 entries) and appear in the grid, the As-Built view, DTCs, and logs. Names only; CAN addresses are not changed.
 - **Community data.**
@@ -229,3 +259,12 @@ Signing: the planned route is the free SignPath Foundation programme for open-so
   - Read-only reference; there is no in-app feature browser yet.
 - **Guide.** docs/GUIDE.md and the in-app Guide tab (credit: Livnitup).
 - **Themes.** Light, Dark, or Follow Windows. They switch live and the choice is saved in settings.
+
+</details>
+
+## Licence, trademarks and credits
+
+- **Licence:** PolyForm Noncommercial License 1.0.0 ([`LICENSE`](LICENSE)) from 2026-11-16; copies obtained earlier under MIT keep that licence. Details under [Intended use and safety](#intended-use-and-safety).
+- **Trademarks:** OBDLink, Ford, F-150, FORScan, UCDS and other product names are trademarks of their respective owners. They are used only to say what this tool works with or is compared to. This project is not affiliated with or endorsed by any of them, and uses none of their logos.
+- **Community data:** Livnitup, f150forum.com and jdunk54nl (As-Built and PID data; see `community-db/`).
+- **Art:** the README banners and social preview are original pixel art with no fonts or third-party logos (`docs/assets/`). The app icon is the maintainer's artwork (`assets/icons`); the dashboard backgrounds are generated (`assets/backgrounds/PROVENANCE.txt`).
