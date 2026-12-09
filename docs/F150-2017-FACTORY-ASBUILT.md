@@ -1,6 +1,6 @@
-# Dale's 2017 F-150: factory As-Built (.ab) analysis
+# The maintainer's 2017 F-150: factory As-Built (.ab) analysis
 
-Source: Ford's official As-Built file for Dale's truck (VIN redacted). The original is kept locally in `samples/real-logs/` (git-ignored). The committed fixture is `tests/ObdLink.Core.Tests/Fixtures/ab/dale-f150-2017.redacted.ab`: the VIN is masked, including the ASCII copies inside module blocks with checksums recomputed, and module serial/MAC DIDs (F18C/F1D0/F141) read `REDACTED`.
+Source: Ford's official As-Built file for the maintainer's truck (VIN redacted). The original is kept locally in `samples/real-logs/` (git-ignored). The committed fixture is `tests/ObdLink.Core.Tests/Fixtures/ab/dale-f150-2017.redacted.ab`: the VIN is masked, including the ASCII copies inside module blocks with checksums recomputed, and module serial/MAC DIDs (F18C/F1D0/F141) read `REDACTED`.
 
 Tooling: `FordAbFile` (Core/AsBuilt/FordAbFile.cs) and `tools/AbTool` (`summary`, `decode`, `redact`).
 
@@ -126,4 +126,4 @@ Originals are in `samples/real-logs/*.abt` (git-ignored). Redacted fixtures are 
 
 **Redaction fix.** The BCM stores the VIN split across blocks 09/10/11. The earlier per-block redaction missed it, so the committed .ab fixture contained it. `FordAbFile.Redacted` now scans per module, and the fixture has been regenerated.
 
-**Provenance of the differences (owner statement, 2026-10-23).** Dale confirms he made no As-Built changes. The BCM one-stage unlock (726-18-02) and the APIM 7D0-01-01 differences (digit 1 0→8, digit 5 VHR enabled) predate his ownership. Possible sources are a previous owner, a dealer, or a module replacement or update. The cause is unknown.
+**Provenance of the differences (owner statement, 2026-10-23).** The maintainer confirms they made no As-Built changes. The BCM one-stage unlock (726-18-02) and the APIM 7D0-01-01 differences (digit 1 0→8, digit 5 VHR enabled) predate his ownership. Possible sources are a previous owner, a dealer, or a module replacement or update. The cause is unknown.

@@ -1,6 +1,6 @@
-# What Dale's real logs and reference files show (2026-10-23)
+# What the maintainer's real logs and reference files show (2026-10-23)
 
-## FORScan text logs from Dale's 2017 F-150 (redacted copies in tests/ObdLink.Core.Tests/Fixtures/forscan)
+## FORScan text logs from the maintainer's 2017 F-150 (redacted copies in tests/ObdLink.Core.Tests/Fixtures/forscan)
 - **Vehicle:** 2017 F-150, 3.5L TiVCT, SYNC 1.1, odometer 183,387.8 mi. VIN fully redacted.
 - **Adapter:** FORScan used an **OBDLink EX** (r2.2.1 STN2231, firmware v5.10.3 and v5.13.0), FTDI USB on COM4 at 2,000,000 bps, min delay 14 ms. It is not an MX+. FORScan tried Bluetooth first and that failed. The first vehicle connect failed with "ignition key ON".
 - **Modules found (20):** OBD2_PCM, PCM, APIM, BdyCM, FCIM, FCDIM, OCS, TCCM, ABS, PBM, RTM, PDM, DDM, RCM, PSCM, ACM, SCCM, IPC, GWM, GPSM.
@@ -25,10 +25,10 @@
 
 ## Gaps against PLAN.md / the build
 - We need a FORScan debug log or a raw STN capture to verify buses, CAN IDs and timing.
-- We need a FORScan `.abt` backup of Dale's modules to verify DID mapping and bytes per line on his truck.
+- We need a FORScan `.abt` backup of the maintainer's modules to verify DID mapping and bytes per line on their truck.
 - Every As-Built value remains CommunityReported.
 
-## Session 2 (2026-10, five files from Dale)
+## Session 2 (2026-10, five files from the maintainer)
 Originals are in `samples/real-logs/` (git-ignored). Redacted fixtures are `Fixtures/forscan/s2-*`.
 
 | File | What it is |

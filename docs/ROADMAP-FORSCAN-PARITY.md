@@ -1,6 +1,6 @@
 # Roadmap: FORScan-level features (and beyond)
 
-Goal set by Dale (2026-11-15): Ford Enhanced UDS plus the full feature set of FORScan for Windows 11, no install.
+Goal set by the maintainer (2026-11-15): Ford Enhanced UDS plus the full feature set of FORScan for Windows 11, no install.
 Since 2026-11-16 the project is a **Scan / Diagnose / Repair (SDR)** tool, for personal use only on your own Ford vehicle (see README, "Intended use").
 No security keys or algorithms are part of the tool; SecurityAccess uses a seed/key plug-in the user supplies.
 This file compares what the app does today (v0.23.20) with FORScan's feature groups and orders the work.
@@ -47,7 +47,7 @@ This app already has all four, and they stay mandatory for every write-type feat
 ## Phases
 
 Each phase ships with tests against `SimulatedAdapter` and a written Windows + truck check list, like the current
-release notes. Nothing that writes is called done until it has been verified on Dale's truck.
+release notes. Nothing that writes is called done until it has been verified on the maintainer's truck.
 
 ### Phase 1: Diagnostics depth (read-only, lowest risk)
 1. **Done in v0.8.0:** DTC detail: snapshot/freeze frame (19 03/19 04), extended data (19 06), DTC count (19 01), status bits and confirmed/pending/history view; OBD-II pending (07), permanent (0A) and freeze frame (02). Snapshot/extended layouts are shown raw until per-module definitions exist.
@@ -86,7 +86,7 @@ Implement one at a time, each from published Ford service information the user o
 TPMS sensor relearn, BMS (battery monitor) reset, steering angle sensor calibration, ABS service bleed, transmission adaptive
 table reset, DPF regeneration (diesel only), camera/radar calibrations.
 **Started:** Core `Service/` catalog and runner with a confidence per procedure (Verified / Community / Synthesized / NeedsCapture)
-and its sources, generated into `docs/SERVICE-PROCEDURES.md`. v0.23.0: `obdcli proxy` + `capture-summary` to capture the missing identifiers on the truck. v0.23.1: picker on the Routines tab. v0.23.2: BMS reset asks first whether the battery was disconnected and re-connected. Next: the captures (Dale).
+and its sources, generated into `docs/SERVICE-PROCEDURES.md`. v0.23.0: `obdcli proxy` + `capture-summary` to capture the missing identifiers on the truck. v0.23.1: picker on the Routines tab. v0.23.2: BMS reset asks first whether the battery was disconnected and re-connected. Next: the captures (maintainer).
 
 ### Phase 5: Beyond FORScan
 - Fully open and scriptable: **started in v0.17.0** — `obdcli` (`docs/CLI.md`): info, scan, DTCs, live data, bus monitor, As-Built read and offline option editing, read-only toward the vehicle, every command also against the simulator. J2534 devices (v0.18.0); `vbf-info` checks a flash file offline (v0.19.0).

@@ -1,6 +1,6 @@
 # F-150 2021+ As-Built (Livnitup, community-reported)
 
-- **Vehicle: 14th-generation F-150, 2021+ (sheet covers 2021-26, incl. Lightning/Raptor/Tremor tabs).** Different module layout (e.g. BCMC 6F0, VDM 721, LDCMA 6F6, SOBDMC 7E6). **Not applicable to Dale's 2017** - the app does not load this folder for the 2017 profile.
+- **Vehicle: 14th-generation F-150, 2021+ (sheet covers 2021-26, incl. Lightning/Raptor/Tremor tabs).** Different module layout (e.g. BCMC 6F0, VDM 721, LDCMA 6F6, SOBDMC 7E6). **Not applicable to the maintainer's 2017** - the app does not load this folder for the 2017 profile.
 - **Source:** "Livnitup's FORScan - 2021-26 F150", https://docs.google.com/spreadsheets/d/1-_e09lLPPeSHoO3SsNwyqu5v3dgpbluvJcezUItTSVI/ (linked from Livnitup's "FORScan Tutorial", updated 6/14/26). Exported 2026-10-23 via Google Drive; all 77 tabs read (67 yielded rows; e.g. "Module List" has no address rows).
 - **Confidence:** CommunityReported / UNVERIFIED. Credit: Livnitup (f150forum / f150gen14).
 - **Records:** 16188 feature/pattern rows in `features.json`, 27 module address prefixes in `module-addresses.json`, 0 complete lines. Each row keeps its `tab`.

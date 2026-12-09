@@ -4,7 +4,7 @@ Status (v0.22.0): **Flash tab (v0.19.0) on the Core engine; keep-alive and lost-
 Code: `src/ObdLink.Core/Flash/` (engine), `src/ObdLink.App/FlashViewModel.cs` (tab). Tests: `tests/ObdLink.Core.Tests/FlashEngineTests.cs`.
 How to use the tab: `docs/GUIDE.md` → Flash. Check a real file offline first: `obdcli vbf-info --file x.vbf`.
 
-Policy (Dale, 2026-11-15): flashing is available on every supported adapter (OBDLink EX and MX+) with the usual warnings.
+Policy (maintainer, 2026-11-15): flashing is available on every supported adapter (OBDLink EX and MX+) with the usual warnings.
 The MX+ gets one extra warning (wireless link; wired EX recommended). Nothing is blocked by adapter type.
 
 ## Sequence (ISO 14229-1 download)

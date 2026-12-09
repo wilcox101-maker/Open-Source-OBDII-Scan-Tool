@@ -407,37 +407,37 @@ cover stretch (UniformToFill) and a light dark scrim. The photos are not tiled.
 wood-grain.jpg
   Display name: Fine wood grain
   How obtained: image generated for this app by tools/GenerateBackgrounds/generate.py
-  Author: OBDLink Diag project (Dale Wilcox)
+  Author: OBDLink Diag project (wilcox101-maker)
   License: MIT. Redistribution inside this MIT-licensed project is allowed.
 
 brushed-aluminum.jpg
   Display name: Brushed aluminum
   How obtained: image generated for this app by tools/GenerateBackgrounds/generate.py
-  Author: OBDLink Diag project (Dale Wilcox)
+  Author: OBDLink Diag project (wilcox101-maker)
   License: MIT. Redistribution inside this MIT-licensed project is allowed.
 
 gloss-black.jpg
   Display name: High-gloss black
   How obtained: image generated for this app by tools/GenerateBackgrounds/generate.py
-  Author: OBDLink Diag project (Dale Wilcox)
+  Author: OBDLink Diag project (wilcox101-maker)
   License: MIT. Redistribution inside this MIT-licensed project is allowed.
 
 diamond-plate.jpg
   Display name: Diamond-plate metal
   How obtained: image generated for this app by tools/GenerateBackgrounds/generate.py
-  Author: OBDLink Diag project (Dale Wilcox)
+  Author: OBDLink Diag project (wilcox101-maker)
   License: MIT. Redistribution inside this MIT-licensed project is allowed.
 
 carbon-fiber.jpg
   Display name: Carbon fiber
   How obtained: image generated for this app by tools/GenerateBackgrounds/generate.py
-  Author: OBDLink Diag project (Dale Wilcox)
+  Author: OBDLink Diag project (wilcox101-maker)
   License: MIT. Redistribution inside this MIT-licensed project is allowed.
 
 sports-leather.jpg
   Display name: Sports-car leather
   How obtained: image generated for this app by tools/GenerateBackgrounds/generate.py
-  Author: OBDLink Diag project (Dale Wilcox)
+  Author: OBDLink Diag project (wilcox101-maker)
   License: MIT. Redistribution inside this MIT-licensed project is allowed.
 ```
 

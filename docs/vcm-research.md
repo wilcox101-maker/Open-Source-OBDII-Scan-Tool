@@ -60,7 +60,7 @@ Research date: 2026-11-15. Sources are listed at the end. Anything marked **(ver
 
 ## 6. DIY: building your own Ford-capable interface
 
-### 6a. Recommended target ("Dale-VCI", stage 1)
+### 6a. Recommended target ("maintainer VCI", stage 1)
 A **J2534 v04.04 device** with:
 - 2× classic CAN: HS-CAN on 6/14 and MS-CAN on 3/11, each switchable to 125/250/500 kbps.
 - ISO 15765 (ISO-TP) handled in firmware.
