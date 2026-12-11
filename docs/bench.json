@@ -1,0 +1,9 @@
+{
+  "schema": "benchtested/1",
+  "_note": "Bench status for project cards on benchtested.dev and benchtestlab.dev, which read this file from the default branch. Update it when a bench or release result changes, from recorded results only. status = what has been checked; next = what comes next (optional); chip = a short badge.",
+  "project": "OBD-II Scan Tool",
+  "updated": "2026-12-11",
+  "status": "v0.23.20 on Windows 10 and 11. The README marks how far each feature has been checked.",
+  "chip": "Windows-tested",
+  "source": "README.md status table"
+}
