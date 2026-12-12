@@ -7,7 +7,7 @@ namespace ObdLink.Core.Tests;
 public class FordAbTests
 {
     static string Fx(params string[] p) => Path.Combine(new[] { AppContext.BaseDirectory, "Fixtures" }.Concat(p).ToArray());
-    static FordAbFile Ab() => FordAbFile.Load(Fx("ab", "dale-f150-2017.redacted.ab"));
+    static FordAbFile Ab() => FordAbFile.Load(Fx("ab", "maintainer-f150-2017.redacted.ab"));
     static readonly ushort[] AbModules = { 0x701, 0x716, 0x720, 0x724, 0x726, 0x727, 0x730, 0x737, 0x740, 0x741, 0x751, 0x760, 0x7A5, 0x7A7, 0x7D0 };
     static readonly ushort[] NodeOnly = { 0x756, 0x761, 0x765, 0x7E0 };
 
@@ -58,7 +58,7 @@ public class FordAbTests
     [Fact]
     public void Redaction_removes_vin_from_blocks_and_keeps_checksums()
     {
-        var text = File.ReadAllText(Fx("ab", "dale-f150-2017.redacted.ab"));
+        var text = File.ReadAllText(Fx("ab", "maintainer-f150-2017.redacted.ab"));
         Assert.DoesNotContain("1FTEX1", text);
         var f = Ab();
         var vinBlock = Encoding.ASCII.GetString(f.Lines.Where(l => l.Address.Module == 0x737 && l.Address.Block == 1).SelectMany(l => l.Data).ToArray());

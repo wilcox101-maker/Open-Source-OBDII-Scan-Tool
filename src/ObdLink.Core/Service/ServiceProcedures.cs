@@ -208,7 +208,7 @@ public static class ServiceProcedures
             Confidence: ProcedureConfidence.NeedsCapture,
             Sources: new[] { new ProcedureSource("Ford TSB (transmission relearn): TCM KAM vs adaptive tables", TcmKamTsb) },
             AppliesTo: "6R80 / 10R80. On the 2017 F-150 3.5L NA (6R80) the TCM may be inside the PCM: the address is [UNVERIFIED].",
-            // KB-R3: Dale's 2017 F-150 lists 20 modules in FORScan and the factory .AB, with no TCM (docs/REAL-DATA-FINDINGS.md):
+            // KB-R3: the maintainer's 2017 F-150 lists 20 modules in FORScan and the factory .AB, with no TCM (docs/REAL-DATA-FINDINGS.md):
             // the 6R80 is controlled by the PCM there [judgment], so the transmission reset belongs on the PCM.
             Fallback: new ProcedureTarget("PCM", 0x7E0,
                 "No TCM on this vehicle (it didn't answer the scan or isn't in its module list), so the transmission is controlled by the PCM: this procedure targets the PCM (0x7E0). It is the PCM's transmission adaptive reset, not the PCM KAM reset.")),

@@ -251,7 +251,7 @@ public sealed class MainViewModel : ObservableObject, IAsBuiltHost
         }
     }
     public string ConnState => Connection.State.ToString();
-    // ---- App logo (Dale's artwork, assets/icons). Auto = black variant 1 on light, yellow variant 2 on dark. ----
+    // ---- App logo (the maintainer's artwork, assets/icons). Auto = black variant 1 on light, yellow variant 2 on dark. ----
     public string[] HeaderIcons { get; } = { "Auto", "1", "2", "3" };
     public string SelectedHeaderIcon
     {
@@ -313,7 +313,7 @@ public sealed class MainViewModel : ObservableObject, IAsBuiltHost
     public static string InformationalVersion => typeof(MainViewModel).Assembly.GetCustomAttributes(typeof(System.Reflection.AssemblyInformationalVersionAttribute), false).OfType<System.Reflection.AssemblyInformationalVersionAttribute>().FirstOrDefault()?.InformationalVersion ?? "?";
     public static string Revision { get { var v = InformationalVersion; var i = v.IndexOf('+'); return i < 0 ? "unknown" : v[(i + 1)..]; } }
     public static string BuildDate => typeof(MainViewModel).Assembly.GetCustomAttributes(typeof(System.Reflection.AssemblyMetadataAttribute), false).OfType<System.Reflection.AssemblyMetadataAttribute>().FirstOrDefault(a => a.Key == "BuildDateUtc")?.Value is { } d ? d + " UTC" : "unknown";
-    public string AboutText => $"OBDLink Diag {AppVersion}\nRevision {Revision}, built {BuildDate}\n\nOBDLink EX / MX+ Scan / Diagnose / Repair (SDR) for Ford vehicles (Ford-only), for personal use on your own vehicle: dashboard (read-only Mode 01 / 22), module scan, DTCs, As-Built backup/compare, raw console, firmware check.\n\nLicense: GNU GPL v3.0 or later (GPL-3.0-or-later), free software; LICENSE and THIRD-PARTY-NOTICES.md are in the download. Portable, no installer.\nSupported OS: Windows 10 1607+ / Windows 11 (x64 and ARM64). Windows 7 / 8.1 not supported.\n\nCredits:\n  Maintainer: wilcox101-maker.\n  As-Built / PID community data: Livnitup, f150forum.com, jdunk54nl.\n\nhttps://github.com/{UpdateChecker.Repo}\nData folder: {DataDir}\n\nUse at your own risk. Read-only mode is ON by default. The exe is unsigned.";
+    public string AboutText => $"OBDLink Diag {AppVersion}\nRevision {Revision}, built {BuildDate}\n\nOBDLink EX / MX+ Scan / Diagnose / Repair (SDR) for Ford vehicles (Ford-only), for personal use on your own vehicle: dashboard (read-only Mode 01 / 22), module scan, DTCs, As-Built backup/compare, raw console, firmware check.\n\nLicense: GNU GPL v3.0 or later (GPL-3.0-or-later), free software; LICENSE and THIRD-PARTY-NOTICES.md are in the download. Portable, no installer.\nSupported OS: Windows 10 1607+ / Windows 11 (x64). Windows 7 / 8.1 not supported.\n\nCredits:\n  Maintainer: wilcox101-maker.\n  As-Built / PID community data: Livnitup, f150forum.com, jdunk54nl.\n\nhttps://github.com/{UpdateChecker.Repo}\nData folder: {DataDir}\n\nUse at your own risk. Read-only mode is ON by default. The exe is unsigned.";
 
     private void SaveSettings() { try { _settings.Save(SettingsPath); } catch (Exception ex) { EventLog.Message(LogEventLevel.Warning, "Settings", "Could not save settings", ex); } }
     private WriteGate Gate => new(() => _settings.ReadOnlyTestMode);

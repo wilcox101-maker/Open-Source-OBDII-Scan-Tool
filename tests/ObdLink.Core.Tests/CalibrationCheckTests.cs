@@ -7,16 +7,16 @@ namespace ObdLink.Core.Tests;
 
 /// <summary>
 /// W5 v1: installed module IDs vs the factory .AB record, offline. Differences only: the check must never say "newer" or
-/// "update available" (Dale's truck: factory record BDC, truck BDB, reason UNVERIFIED), and it must make no network call.
+/// "update available" (the maintainer's truck: factory record BDC, truck BDB, reason UNVERIFIED), and it must make no network call.
 /// </summary>
 public class CalibrationCheckTests
 {
     static string Fx(params string[] p) => File.ReadAllText(Path.Combine(new[] { AppContext.BaseDirectory, "Fixtures" }.Concat(p).ToArray()));
     static ForscanProfile Profile() => ForscanProfile.Parse(Fx("forscan", "s2-vehicle.redacted.profile"));
-    static FordAbFile Ab() => FordAbFile.Parse(Fx("ab", "dale-f150-2017.redacted.ab"));
+    static FordAbFile Ab() => FordAbFile.Parse(Fx("ab", "maintainer-f150-2017.redacted.ab"));
 
     [Fact]
-    public void Dales_truck_shows_one_difference_PCM_strategy_BDB_vs_record_BDC_without_a_direction()
+    public void Maintainers_truck_shows_one_difference_PCM_strategy_BDB_vs_record_BDC_without_a_direction()
     {
         var findings = CalibrationCheck.Compare(Profile(), Ab());
         var diff = Assert.Single(findings, f => f.Status == CalibrationStatus.Differs);

@@ -34,7 +34,7 @@ public sealed record CalibrationFinding(ushort Module, string Acronym, string Di
 /// <summary>
 /// W5 v1 (scope doc): offline check of each module's software / assembly IDs against the vehicle's factory As-Built record
 /// (Motorcraft <c>.AB</c>, its NODEID entries). Reads nothing from the network: no "latest known calibration" (that's v2, blocked on
-/// a redistributable source). It reports <b>differences</b> only. It never claims which side is newer: on Dale's 2017 F-150 the
+/// a redistributable source). It reports <b>differences</b> only. It never claims which side is newer: on the maintainer's 2017 F-150 the
 /// factory record (PCM HL3A-14C204-BDC) differs from the truck (BDB), and why is unknown (docs/REAL-DATA-FINDINGS.md: UNVERIFIED).
 /// </summary>
 public static class CalibrationCheck

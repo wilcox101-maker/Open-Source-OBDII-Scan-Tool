@@ -24,7 +24,7 @@ public readonly record struct AsBuiltAddress(ushort Module, byte Block, byte Lin
 
     /// <summary>
     /// Block and line bytes are BCD-coded ordinals: the 10th line is 0x10, not 0x0A.
-    /// Evidence: (1) the Ford .ab labels jump 09→10 and only validate as 0x10; (2) Dale's PCM .abt has 26–52 lines per block coded sequentially (G1…GF,H0…), and all 101 checksums validate only when line n contributes BCD(n) to the sum.
+    /// Evidence: (1) the Ford .ab labels jump 09→10 and only validate as 0x10; (2) the maintainer's PCM .abt has 26–52 lines per block coded sequentially (G1…GF,H0…), and all 101 checksums validate only when line n contributes BCD(n) to the sum.
     /// Inferred from real files; not a published Ford spec.
     /// </summary>
     public static byte ToBcd(int ordinal) => ordinal is >= 0 and <= 99 ? (byte)((ordinal / 10 << 4) | ordinal % 10)

@@ -6,8 +6,8 @@ namespace ObdLink.Core.Tests;
 public class AbtTests
 {
     static string Fx(params string[] p) => Path.Combine(new[] { AppContext.BaseDirectory, "Fixtures" }.Concat(p).ToArray());
-    static ForscanAbtFile Abt(string n) => ForscanAbtFile.Load(Fx("abt", $"dale-{n}.redacted.abt"));
-    static FordAbFile Ab() => FordAbFile.Load(Fx("ab", "dale-f150-2017.redacted.ab"));
+    static ForscanAbtFile Abt(string n) => ForscanAbtFile.Load(Fx("abt", $"maintainer-{n}.redacted.abt"));
+    static FordAbFile Ab() => FordAbFile.Load(Fx("ab", "maintainer-f150-2017.redacted.ab"));
 
     [Theory]
     [InlineData("G1", 0x01)] [InlineData("G9", 0x09)] [InlineData("GA", 0x10)] [InlineData("GF", 0x15)]
@@ -39,7 +39,7 @@ public class AbtTests
         Assert.Equal(module, f.Module);
         Assert.Equal(lines, f.Lines.Count);
         Assert.All(f.Lines, l => Assert.True(l.ChecksumValid, l.Format()));
-        var text = File.ReadAllText(Fx("abt", $"dale-{n}.redacted.abt"));
+        var text = File.ReadAllText(Fx("abt", $"maintainer-{n}.redacted.abt"));
         Assert.Equal(text.Replace("\r\n", "\n").TrimEnd(), f.ToText().Replace("\r\n", "\n").TrimEnd());
         Assert.DoesNotContain("1FTEX", System.Text.Encoding.ASCII.GetString(f.Lines.SelectMany(l => l.Data).ToArray()));
     }
@@ -111,7 +111,7 @@ public class AbtTests
     public void Sync1_profile_decodes_apim()
     {
         var json = File.ReadAllText(Fx("community", "features.json"));
-        var pr = DecodeProfile.DaleF150_2017;
+        var pr = DecodeProfile.MaintainerF150_2017;
         List<DecodedFeature> D(IEnumerable<AsBuiltLine> l) => pr.Filter(FeatureDecoder.Decode(l.Where(x => x.Address.Module == 0x7D0), json)).ToList();
         var fac = D(Ab().Lines); var cur = D(Abt("7d0-apim").Lines);
         Assert.All(fac, d => Assert.Equal("APIM Sync 1", d.Tab));

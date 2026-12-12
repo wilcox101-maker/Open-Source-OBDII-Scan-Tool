@@ -7,7 +7,7 @@ namespace ObdLink.Core.Logs;
 public sealed record ForscanProfileModule(string Key, string[] Fields)
 {
     /// <summary>
-    /// Field index → Ford DID. Inferred by matching Dale's profile against his Ford .ab NODEID values: every index listed here matched the .ab for all modules that have it.
+    /// Field index → Ford DID. Inferred by matching the maintainer's profile against their Ford .ab NODEID values: every index listed here matched the .ab for all modules that have it.
     /// This is provenance "inferred-profile-vs-ab". Indices 5/6 (PBM only) and 23 (short tag) have unknown meaning.
     /// </summary>
     public static readonly IReadOnlyDictionary<int, string> FieldDid = new Dictionary<int, string>

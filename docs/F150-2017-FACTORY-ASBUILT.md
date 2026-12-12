@@ -1,6 +1,6 @@
 # The maintainer's 2017 F-150: factory As-Built (.ab) analysis
 
-Source: Ford's official As-Built file for the maintainer's truck (VIN redacted). The original is kept locally in `samples/real-logs/` (git-ignored). The committed fixture is `tests/ObdLink.Core.Tests/Fixtures/ab/dale-f150-2017.redacted.ab`: the VIN is masked, including the ASCII copies inside module blocks with checksums recomputed, and module serial/MAC DIDs (F18C/F1D0/F141) read `REDACTED`.
+Source: Ford's official As-Built file for the maintainer's truck (VIN redacted). The original is kept locally in `samples/real-logs/` (git-ignored). The committed fixture is `tests/ObdLink.Core.Tests/Fixtures/ab/maintainer-f150-2017.redacted.ab`: the VIN is masked, including the ASCII copies inside module blocks with checksums recomputed, and module serial/MAC DIDs (F18C/F1D0/F141) read `REDACTED`.
 
 Tooling: `FordAbFile` (Core/AsBuilt/FordAbFile.cs) and `tools/AbTool` (`summary`, `decode`, `redact`).
 
@@ -87,7 +87,7 @@ Lighting:
 - Internal SDARS enabled (U.S.), no data services
 - HD Radio disabled, EQ #3
 
-**APIM (7D0): SYNC 1** (owner-confirmed 2026-10-23; `DecodeProfile.DaleF150_2017` uses the "APIM Sync 1" tab)
+**APIM (7D0): SYNC 1** (owner-confirmed 2026-10-23; `DecodeProfile.MaintainerF150_2017` uses the "APIM Sync 1" tab)
 - 7D0-01-01: Ford, ICAN Off; MMS CGEA 1.3, SDLC present, ECALL NA; USB2 available, GPSM not available; ECALL enabled, VHR disabled, SYNC Services disabled, TBT enabled; Mobile Apps enabled, non-CID display; Non-CGEA type NA1
 - 7D0-02-01: microphone VDA, country 5553 (U.S.)
 - 7D0-03-01: not used. The Sync 1 tab doesn't define 7D0-01-02 or 7D0-02-02.

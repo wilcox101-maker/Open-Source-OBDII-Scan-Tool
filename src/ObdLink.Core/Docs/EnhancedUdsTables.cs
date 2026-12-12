@@ -89,7 +89,7 @@ public static class EnhancedUdsTables
     private static void Modules(StringBuilder sb)
     {
         sb.AppendLine("### Ford modules (2017 F-150 table)").AppendLine();
-        sb.AppendLine("Source: `FordF150_2017.Modules`. Response ID = request ID + 8 (Ford convention). \"Log\" = FORScan found the module on Dale's truck (presence only). \".ab\" = Ford's As-Built file for Dale's VIN lists the module id (confirms the address, not the bus). Bus is a starting guess: the scanner tries both buses.").AppendLine();
+        sb.AppendLine("Source: `FordF150_2017.Modules`. Response ID = request ID + 8 (Ford convention). \"Log\" = FORScan found the module on the maintainer's truck (presence only). \".ab\" = Ford's As-Built file for the maintainer's VIN lists the module id (confirms the address, not the bus). Bus is a starting guess: the scanner tries both buses.").AppendLine();
         Row(sb, "Module", "Name", "Bus", "Request", "Response", "Confidence", "Log", ".ab", "Note");
         Rule(sb, 9);
         foreach (var m in FordF150_2017.Modules)
@@ -171,7 +171,7 @@ public static class EnhancedUdsTables
         Row(sb, "WriteDataByIdentifier 0xDE00-0xDEFF from a dashboard card", "`DashAction.Validate`", "As-Built writes go through the As-Built tab (checksums, backup, history)");
         Row(sb, "WriteDataByIdentifier 0xF180-0xF19F from a dashboard card", "`DashAction.Validate`", "identification DIDs (VIN, part numbers)");
         Row(sb, "Console `STPX`, `ATWM`, `ATCAF0` while writes are locked", "`ConsoleGuard`", "can send arbitrary frames or hide the service id");
-        Row(sb, "Immobilizer / anti-theft bypass", "not implemented", "project limit (Dale, 2026-11-15)");
+        Row(sb, "Immobilizer / anti-theft bypass", "not implemented", "project limit (maintainer, 2026-11-15)");
         sb.AppendLine();
     }
 

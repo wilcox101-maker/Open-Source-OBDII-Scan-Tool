@@ -1,7 +1,7 @@
 {
- "source": "Dale-uploaded spreadsheet (f150forum community 2015+ F-150 As-Built database; sheet 'Common' last revised 10/29/22)",
+ "source": "maintainer-uploaded spreadsheet (f150forum community 2015+ F-150 As-Built database; sheet 'Common' last revised 10/29/22)",
  "file_sha256_prefix": "dd83c69a1c25",
- "confidence": "CommunityReported - not Ford official; not verified on Dale's truck",
+ "confidence": "CommunityReported - not Ford official; not verified on the maintainer's truck",
  "modules": {
   "706": [
    "IPMA (2015-17) - old",

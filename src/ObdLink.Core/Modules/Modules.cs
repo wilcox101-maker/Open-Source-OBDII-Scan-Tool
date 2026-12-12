@@ -11,9 +11,9 @@ public sealed record ModuleDefinition(string Acronym, string Name, Bus Bus, uint
 {
     public const string VerifiedFromLog = "verified-from-log";
     public const string VerifiedFactoryAb = "verified-factory-ab";
-    /// <summary>True if the module appeared as "Found module" in Dale's FORScan log (presence only; the log carries no CAN IDs or bus).</summary>
+    /// <summary>True if the module appeared as "Found module" in the maintainer's FORScan log (presence only; the log carries no CAN IDs or bus).</summary>
     public bool SeenInLog => HasEvidence(VerifiedFromLog);
-    /// <summary>True if Ford's official As-Built (.ab) for Dale's VIN lists this module id (as BCE_MODULE lines and/or a NODEID). This confirms the address. It does not confirm the bus.</summary>
+    /// <summary>True if Ford's official As-Built (.ab) for the maintainer's VIN lists this module id (as BCE_MODULE lines and/or a NODEID). This confirms the address. It does not confirm the bus.</summary>
     public bool InFactoryAb => HasEvidence(VerifiedFactoryAb);
     public bool HasEvidence(string tag) => (Evidence ?? "").Split(',').Contains(tag);
     public bool HasAddress => TxId != 0;
@@ -33,7 +33,7 @@ public static class FordF150_2017
     public static readonly IReadOnlyList<ModuleDefinition> Modules = new List<ModuleDefinition>
     {
         new("PCM",  "Powertrain Control Module",          Bus.HsCan, 0x7E0, 0x7E8, Confidence.Standard, "J1979 standard ECU #1 address", Evidence: ModuleDefinition.VerifiedFromLog + "," + ModuleDefinition.VerifiedFactoryAb),
-        new("TCM",  "Transmission Control Module",        Bus.HsCan, 0x7E1, 0x7E9, Confidence.Unverified, "May be integrated in PCM on some powertrains; not present in Dale's factory .ab"),
+        new("TCM",  "Transmission Control Module",        Bus.HsCan, 0x7E1, 0x7E9, Confidence.Unverified, "May be integrated in PCM on some powertrains; not present in the maintainer's factory .ab"),
         new("ABS",  "Anti-lock Brake System",             Bus.HsCan, 0x760, 0x768, Confidence.CommunityReported, Evidence: ModuleDefinition.VerifiedFromLog + "," + ModuleDefinition.VerifiedFactoryAb),
         new("RCM",  "Restraint Control Module",           Bus.HsCan, 0x737, 0x73F, Confidence.CommunityReported, Evidence: ModuleDefinition.VerifiedFromLog + "," + ModuleDefinition.VerifiedFactoryAb),
         new("PSCM", "Power Steering Control Module",      Bus.HsCan, 0x730, 0x738, Confidence.CommunityReported, Evidence: ModuleDefinition.VerifiedFromLog + "," + ModuleDefinition.VerifiedFactoryAb),
@@ -41,20 +41,20 @@ public static class FordF150_2017
         new("IPC",  "Instrument Panel Cluster",           Bus.HsCan, 0x720, 0x728, Confidence.CommunityReported, "Bus [UNVERIFIED] for 2017", Evidence: ModuleDefinition.VerifiedFromLog + "," + ModuleDefinition.VerifiedFactoryAb),
         new("APIM", "SYNC Accessory Protocol Interface",  Bus.MsCan, 0x7D0, 0x7D8, Confidence.CommunityReported, "Bus [UNVERIFIED]", Evidence: ModuleDefinition.VerifiedFromLog + "," + ModuleDefinition.VerifiedFactoryAb),
         new("ACM",  "Audio Control Module",               Bus.MsCan, 0x727, 0x72F, Confidence.CommunityReported, Evidence: ModuleDefinition.VerifiedFromLog + "," + ModuleDefinition.VerifiedFactoryAb),
-        new("HVAC", "Climate Control Module",             Bus.MsCan, 0x733, 0x73B, Confidence.CommunityReported, "Not present in Dale's factory .ab"),
-        new("PAM",  "Parking Aid Module",                 Bus.HsCan, 0x736, 0x73E, Confidence.CommunityReported, "Not present in Dale's factory .ab"),
-        new("IPMA", "Image Processing Module A (camera)", Bus.HsCan, 0x706, 0x70E, Confidence.CommunityReported, "Not present in Dale's factory .ab"),
+        new("HVAC", "Climate Control Module",             Bus.MsCan, 0x733, 0x73B, Confidence.CommunityReported, "Not present in the maintainer's factory .ab"),
+        new("PAM",  "Parking Aid Module",                 Bus.HsCan, 0x736, 0x73E, Confidence.CommunityReported, "Not present in the maintainer's factory .ab"),
+        new("IPMA", "Image Processing Module A (camera)", Bus.HsCan, 0x706, 0x70E, Confidence.CommunityReported, "Not present in the maintainer's factory .ab"),
         new("GWM",  "Gateway Module",                     Bus.HsCan, 0x716, 0x71E, Confidence.Unverified, Evidence: ModuleDefinition.VerifiedFromLog + "," + ModuleDefinition.VerifiedFactoryAb),
         new("DDM",  "Driver Door Module",                 Bus.MsCan, 0x740, 0x748, Confidence.CommunityReported, Evidence: ModuleDefinition.VerifiedFromLog + "," + ModuleDefinition.VerifiedFactoryAb),
         new("PDM",  "Passenger Door Module",              Bus.MsCan, 0x741, 0x749, Confidence.CommunityReported, Evidence: ModuleDefinition.VerifiedFromLog + "," + ModuleDefinition.VerifiedFactoryAb),
         new("SCCM", "Steering Column Control Module",     Bus.HsCan, 0x724, 0x72C, Confidence.CommunityReported, Evidence: ModuleDefinition.VerifiedFromLog + "," + ModuleDefinition.VerifiedFactoryAb),
-        new("TRM",  "Trailer Module",                     Bus.HsCan, 0x791, 0x799, Confidence.CommunityReported, "Was 0x775; changed to 0x791 per the f150forum As-Built spreadsheet (TRM sheet). Not found on Dale's truck; not present in Dale's factory .ab"),
+        new("TRM",  "Trailer Module",                     Bus.HsCan, 0x791, 0x799, Confidence.CommunityReported, "Was 0x775; changed to 0x791 per the f150forum As-Built spreadsheet (TRM sheet). Not found on the maintainer's truck; not present in the maintainer's factory .ab"),
         new("FCIM", "Front Controls Interface Module",    Bus.MsCan, 0x7A7, 0x7AF, Confidence.Unverified, Evidence: ModuleDefinition.VerifiedFromLog + "," + ModuleDefinition.VerifiedFactoryAb),
-        new("DSM",  "Driver Seat Module",                 Bus.MsCan, 0x744, 0x74C, Confidence.Unverified, "Not present in Dale's factory .ab"),
+        new("DSM",  "Driver Seat Module",                 Bus.MsCan, 0x744, 0x74C, Confidence.Unverified, "Not present in the maintainer's factory .ab"),
         new("GPSM", "GPS Module",                         Bus.MsCan, 0x701, 0x709, Confidence.Unverified, Evidence: ModuleDefinition.VerifiedFromLog + "," + ModuleDefinition.VerifiedFactoryAb),
-        new("SODL", "Side Obstacle Detection Left",       Bus.HsCan, 0x7C4, 0x7CC, Confidence.Unverified, "Not present in Dale's factory .ab"),
-        new("SODR", "Side Obstacle Detection Right",      Bus.HsCan, 0x7C6, 0x7CE, Confidence.Unverified, "Not present in Dale's factory .ab"),
-        // Modules FORScan found on Dale's 2017 F-150 that weren't in the original table. The log has no CAN IDs, so the address is 0 (unknown) and the scanner skips them.
+        new("SODL", "Side Obstacle Detection Left",       Bus.HsCan, 0x7C4, 0x7CC, Confidence.Unverified, "Not present in the maintainer's factory .ab"),
+        new("SODR", "Side Obstacle Detection Right",      Bus.HsCan, 0x7C6, 0x7CE, Confidence.Unverified, "Not present in the maintainer's factory .ab"),
+        // Modules FORScan found on the maintainer's 2017 F-150 that weren't in the original table. The log has no CAN IDs, so the address is 0 (unknown) and the scanner skips them.
         new("TCCM",  "Transfer Case Control Module",            Bus.HsCan, 0x761, 0x769, Confidence.Unverified, "0x761 confirmed by Ford .ab NODEID 761 (part base 7H417); replaces the old 4X4 row", ModuleDefinition.VerifiedFromLog + "," + ModuleDefinition.VerifiedFactoryAb),
         new("RTM",   "Radio Transceiver Module",                Bus.HsCan, 0x751, 0x759, Confidence.Unverified, "0x751 confirmed by Ford .ab (751-01-01 + NODEID; part base 15K619); bus not confirmed", ModuleDefinition.VerifiedFromLog + "," + ModuleDefinition.VerifiedFactoryAb),
         new("PBM",   "Park Brake Control Module",               Bus.HsCan /* bus unknown */, 0x756, 0x75E, Confidence.Unverified, "0x756 identified: FORScan profile/config report part FL34-2C496-AK + serial match .ab NODEID 756. Response ID 0x75E assumed (+8) [UNVERIFIED]; bus [UNVERIFIED]", ModuleDefinition.VerifiedFromLog + "," + ModuleDefinition.VerifiedFactoryAb),

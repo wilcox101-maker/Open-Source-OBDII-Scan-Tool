@@ -30,7 +30,7 @@ public class LicenceShippingTests
         Assert.DoesNotContain("PolyForm", about);
         Assert.DoesNotContain("Noncommercial", about);
         Assert.Contains("wilcox101-maker", about);
-        Assert.DoesNotContain("Wilcox", about.Replace("wilcox101-maker", ""), StringComparison.OrdinalIgnoreCase);
+        Assert.Empty(PseudonymGuardTests.NameWords(about)); // no real name, matched by hash (v0.23.22)
     }
 
     [Fact]

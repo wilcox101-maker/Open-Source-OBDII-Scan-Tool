@@ -4,7 +4,7 @@
 
 <p align="center">
   <a href="https://github.com/wilcox101-maker/Open-Source-OBDII-Scan-Tool/actions/workflows/ci.yml"><img src="https://github.com/wilcox101-maker/Open-Source-OBDII-Scan-Tool/actions/workflows/ci.yml/badge.svg" alt="CI"></a>
-  &nbsp;<b>v0.23.21</b> on master &nbsp;·&nbsp; Windows 10 / 11 &nbsp;·&nbsp; Ford-only &nbsp;·&nbsp; free and open source (GPL-3.0-or-later)
+  &nbsp;<b>v0.23.22</b> on master &nbsp;·&nbsp; Windows 10 / 11 &nbsp;·&nbsp; Ford-only &nbsp;·&nbsp; free and open source (GPL-3.0-or-later)
 </p>
 
 # OBD-II Scan Tool for Ford
@@ -214,6 +214,7 @@ docs/                     release notes, roadmap, audits
 | Windows | v0.23.19 | CI (windows-latest) build + unit tests | a negative response for another service is never reported as the current request's error (see v0.23.19 release notes) |
 | Windows | v0.23.20 | CI (windows-latest) build + unit tests | a stray reply during an As-Built write or restore settles with a read-back (corrects v0.23.19) (see v0.23.20 release notes) |
 | Windows | v0.23.21 | CI (windows-latest) build + unit tests | About box says GPL-3.0-or-later and names only the handle; LICENSE and THIRD-PARTY-NOTICES.md in every download (see v0.23.21 release notes) |
+| Windows | v0.23.22 | CI (windows-latest) build + unit tests | the maintainer's real name removed from code, data, docs and fixture names (CI guard); About box Windows x64 only (see v0.23.22 release notes) |
 | Real vehicle (2017 F-150, OBDLink MX+/EX) | TPMS DIDs 2813-2816 | Read | Verified by the maintainer. OSS DID 1E13 is still UNVERIFIED |
 
 Release builds are **unsigned** (SmartScreen "More info -> Run anyway"). See **Checking a download** below. v0.2.0-v0.2.2 were tested on Windows 11 Pro 24H2 (demo mode) by the maintainer. v0.3.0-v0.3.5 are Windows-tested (maintainer confirmed). v0.4.0, v0.5.0, v0.5.1, v0.5.2, and v0.6.0 are compiled on Linux and still need the Windows checks in the release notes. The v0.6.0 checks are in `docs/RELEASE-NOTES.md` under **v0.6.0**.

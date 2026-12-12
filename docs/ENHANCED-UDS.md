@@ -11,7 +11,7 @@ Related: live-data parameter names `docs/ford-data-parameters/`, flashing `docs/
 
 ## How to read this
 
-- **Verified** means checked on Dale's 2017 F-150 (or in Ford's own As-Built file for that VIN). Everything else is a
+- **Verified** means checked on the maintainer's 2017 F-150 (or in Ford's own As-Built file for that VIN). Everything else is a
   standard value (ISO / SAE) or community-reported and marked so. Treat community values as a starting point, not a fact.
 - **Gated** services change module state. They are refused while read-only mode is on (the default at every start) and
   each app path adds its own checks (typed confirmation, battery check, backup, read-back, journal).
@@ -36,7 +36,7 @@ Related: live-data parameter names `docs/ford-data-parameters/`, flashing `docs/
 
 | Topic | Status |
 | --- | --- |
-| Module addresses (2017 F-150) | Most confirmed by Ford's As-Built file for Dale's VIN; bus per module partly UNVERIFIED (the scanner tries both) |
+| Module addresses (2017 F-150) | Most confirmed by Ford's As-Built file for the maintainer's VIN; bus per module partly UNVERIFIED (the scanner tries both) |
 | Identification DIDs F1xx | ISO standard; read on the truck by FORScan logs |
 | As-Built DID = DE00 + block - 1 | Community convention, UNVERIFIED by a Ford source |
 | Enhanced Mode 22 DIDs | 4 verified (TPMS 2813-2816 on BCM 726); the rest community values |
@@ -66,12 +66,12 @@ J2534 pass-thru (obdcli, v0.18.0): HS uses ISO15765 at 500k; MS / HS2 use ISO157
 
 ### Ford modules (2017 F-150 table)
 
-Source: `FordF150_2017.Modules`. Response ID = request ID + 8 (Ford convention). "Log" = FORScan found the module on Dale's truck (presence only). ".ab" = Ford's As-Built file for Dale's VIN lists the module id (confirms the address, not the bus). Bus is a starting guess: the scanner tries both buses.
+Source: `FordF150_2017.Modules`. Response ID = request ID + 8 (Ford convention). "Log" = FORScan found the module on the maintainer's truck (presence only). ".ab" = Ford's As-Built file for the maintainer's VIN lists the module id (confirms the address, not the bus). Bus is a starting guess: the scanner tries both buses.
 
 | Module | Name | Bus | Request | Response | Confidence | Log | .ab | Note |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | PCM | Powertrain Control Module | HS-CAN | 0x7E0 | 0x7E8 | Standard | yes | yes | J1979 standard ECU #1 address |
-| TCM | Transmission Control Module | HS-CAN | 0x7E1 | 0x7E9 | Unverified |  |  | May be integrated in PCM on some powertrains; not present in Dale's factory .ab |
+| TCM | Transmission Control Module | HS-CAN | 0x7E1 | 0x7E9 | Unverified |  |  | May be integrated in PCM on some powertrains; not present in the maintainer's factory .ab |
 | ABS | Anti-lock Brake System | HS-CAN | 0x760 | 0x768 | CommunityReported | yes | yes |  |
 | RCM | Restraint Control Module | HS-CAN | 0x737 | 0x73F | CommunityReported | yes | yes |  |
 | PSCM | Power Steering Control Module | HS-CAN | 0x730 | 0x738 | CommunityReported | yes | yes |  |
@@ -79,19 +79,19 @@ Source: `FordF150_2017.Modules`. Response ID = request ID + 8 (Ford convention).
 | IPC | Instrument Panel Cluster | HS-CAN | 0x720 | 0x728 | CommunityReported | yes | yes | Bus [UNVERIFIED] for 2017 |
 | APIM | SYNC Accessory Protocol Interface | MS-CAN | 0x7D0 | 0x7D8 | CommunityReported | yes | yes | Bus [UNVERIFIED] |
 | ACM | Audio Control Module | MS-CAN | 0x727 | 0x72F | CommunityReported | yes | yes |  |
-| HVAC | Climate Control Module | MS-CAN | 0x733 | 0x73B | CommunityReported |  |  | Not present in Dale's factory .ab |
-| PAM | Parking Aid Module | HS-CAN | 0x736 | 0x73E | CommunityReported |  |  | Not present in Dale's factory .ab |
-| IPMA | Image Processing Module A (camera) | HS-CAN | 0x706 | 0x70E | CommunityReported |  |  | Not present in Dale's factory .ab |
+| HVAC | Climate Control Module | MS-CAN | 0x733 | 0x73B | CommunityReported |  |  | Not present in the maintainer's factory .ab |
+| PAM | Parking Aid Module | HS-CAN | 0x736 | 0x73E | CommunityReported |  |  | Not present in the maintainer's factory .ab |
+| IPMA | Image Processing Module A (camera) | HS-CAN | 0x706 | 0x70E | CommunityReported |  |  | Not present in the maintainer's factory .ab |
 | GWM | Gateway Module | HS-CAN | 0x716 | 0x71E | Unverified | yes | yes |  |
 | DDM | Driver Door Module | MS-CAN | 0x740 | 0x748 | CommunityReported | yes | yes |  |
 | PDM | Passenger Door Module | MS-CAN | 0x741 | 0x749 | CommunityReported | yes | yes |  |
 | SCCM | Steering Column Control Module | HS-CAN | 0x724 | 0x72C | CommunityReported | yes | yes |  |
-| TRM | Trailer Module | HS-CAN | 0x791 | 0x799 | CommunityReported |  |  | Was 0x775; changed to 0x791 per the f150forum As-Built spreadsheet (TRM sheet). Not found on Dale's truck; not present in Dale's factory .ab |
+| TRM | Trailer Module | HS-CAN | 0x791 | 0x799 | CommunityReported |  |  | Was 0x775; changed to 0x791 per the f150forum As-Built spreadsheet (TRM sheet). Not found on the maintainer's truck; not present in the maintainer's factory .ab |
 | FCIM | Front Controls Interface Module | MS-CAN | 0x7A7 | 0x7AF | Unverified | yes | yes |  |
-| DSM | Driver Seat Module | MS-CAN | 0x744 | 0x74C | Unverified |  |  | Not present in Dale's factory .ab |
+| DSM | Driver Seat Module | MS-CAN | 0x744 | 0x74C | Unverified |  |  | Not present in the maintainer's factory .ab |
 | GPSM | GPS Module | MS-CAN | 0x701 | 0x709 | Unverified | yes | yes |  |
-| SODL | Side Obstacle Detection Left | HS-CAN | 0x7C4 | 0x7CC | Unverified |  |  | Not present in Dale's factory .ab |
-| SODR | Side Obstacle Detection Right | HS-CAN | 0x7C6 | 0x7CE | Unverified |  |  | Not present in Dale's factory .ab |
+| SODL | Side Obstacle Detection Left | HS-CAN | 0x7C4 | 0x7CC | Unverified |  |  | Not present in the maintainer's factory .ab |
+| SODR | Side Obstacle Detection Right | HS-CAN | 0x7C6 | 0x7CE | Unverified |  |  | Not present in the maintainer's factory .ab |
 | TCCM | Transfer Case Control Module | HS-CAN | 0x761 | 0x769 | Unverified | yes | yes | 0x761 confirmed by Ford .ab NODEID 761 (part base 7H417); replaces the old 4X4 row |
 | RTM | Radio Transceiver Module | HS-CAN | 0x751 | 0x759 | Unverified | yes | yes | 0x751 confirmed by Ford .ab (751-01-01 + NODEID; part base 15K619); bus not confirmed |
 | PBM | Park Brake Control Module | HS-CAN | 0x756 | 0x75E | Unverified | yes | yes | 0x756 identified: FORScan profile/config report part FL34-2C496-AK + serial match .ab NODEID 756. Response ID 0x75E assumed (+8) [UNVERIFIED]; bus [UNVERIFIED] |
@@ -233,10 +233,10 @@ Source: `Data/ford-enhanced-pids.json` (the built-in default; users can edit the
 | tft | Transmission fluid temp | 0x7E0 | 0x1E1C | 2 | yes | 0.0625 | 0 | °C | no | torque-bhp.com F-150 2011 (221E1C, ((signed(A)*256)+B)/16 °C); f150forum UltraGauge 2015-2017 6R80 |
 | oss | Output shaft speed (OSS) | 0x7E0 / 0x7E1 | 0x1E13 | 2 |  | 0.25 | 0 | rpm | no | UNVERIFIED. Ford PID name OSS / OSS_SRC (Ford expanded PID list). No confirmed community DID for 6R80/10R80 was found: 1E13 is a guess in the 1E1x transmission block (1E12 gear, 1E14 TC slip, 1E15 slip ratio, 1E1C TFT on 6.7L/F-150 Torque lists); scale ((A*256)+B)/4 rpm follows Ford's other speed PIDs. Polled on PCM 7E0 first, then TCM 7E1 (10R80 trucks with a separate TCM). Check against speed: OSS ~ mph x axle ratio x 336 / tire diameter (in). |
 | gearActual | Transmission gear actual (?) | 0x7E0 | 0x1E1F | 1 |  | 1 | 0 |  | no | Placeholder DID suggested for 'gear actual'; no confirmed source. Disabled by default. |
-| tpms_lf | Tire pressure LF | 0x726 | 0x2813 | 2 |  | 0.333333 | 7.333333 | kPa | **yes** | Verified by Dale on a 2017 F-150. BCM 726 Mode 22 DID 2813 (LF). Formula remains the Torque Pro community equation (((256*A)+B)/3+22/3) kPa. |
-| tpms_rf | Tire pressure RF | 0x726 | 0x2814 | 2 |  | 0.333333 | 7.333333 | kPa | **yes** | Verified by Dale on a 2017 F-150. BCM 726 Mode 22 DID 2814 (RF). Formula remains the Torque Pro community equation (((256*A)+B)/3+22/3) kPa. |
-| tpms_rr | Tire pressure RR | 0x726 | 0x2815 | 2 |  | 0.333333 | 7.333333 | kPa | **yes** | Verified by Dale on a 2017 F-150. BCM 726 Mode 22 DID 2815 (RR). Formula remains the Torque Pro community equation (((256*A)+B)/3+22/3) kPa. |
-| tpms_lr | Tire pressure LR | 0x726 | 0x2816 | 2 |  | 0.333333 | 7.333333 | kPa | **yes** | Verified by Dale on a 2017 F-150. BCM 726 Mode 22 DID 2816 (LR). Formula remains the Torque Pro community equation (((256*A)+B)/3+22/3) kPa. |
+| tpms_lf | Tire pressure LF | 0x726 | 0x2813 | 2 |  | 0.333333 | 7.333333 | kPa | **yes** | Verified by the maintainer on a 2017 F-150. BCM 726 Mode 22 DID 2813 (LF). Formula remains the Torque Pro community equation (((256*A)+B)/3+22/3) kPa. |
+| tpms_rf | Tire pressure RF | 0x726 | 0x2814 | 2 |  | 0.333333 | 7.333333 | kPa | **yes** | Verified by the maintainer on a 2017 F-150. BCM 726 Mode 22 DID 2814 (RF). Formula remains the Torque Pro community equation (((256*A)+B)/3+22/3) kPa. |
+| tpms_rr | Tire pressure RR | 0x726 | 0x2815 | 2 |  | 0.333333 | 7.333333 | kPa | **yes** | Verified by the maintainer on a 2017 F-150. BCM 726 Mode 22 DID 2815 (RR). Formula remains the Torque Pro community equation (((256*A)+B)/3+22/3) kPa. |
+| tpms_lr | Tire pressure LR | 0x726 | 0x2816 | 2 |  | 0.333333 | 7.333333 | kPa | **yes** | Verified by the maintainer on a 2017 F-150. BCM 726 Mode 22 DID 2816 (LR). Formula remains the Torque Pro community equation (((256*A)+B)/3+22/3) kPa. |
 
 ### DTC services (0x19, 0x14) and status bits
 
@@ -342,7 +342,7 @@ Source: `Flash/FlashEngine.cs`, `FlashPlan`, `FlashRetryPolicy` (OUIE). **Run on
 | WriteDataByIdentifier 0xDE00-0xDEFF from a dashboard card | `DashAction.Validate` | As-Built writes go through the As-Built tab (checksums, backup, history) |
 | WriteDataByIdentifier 0xF180-0xF19F from a dashboard card | `DashAction.Validate` | identification DIDs (VIN, part numbers) |
 | Console `STPX`, `ATWM`, `ATCAF0` while writes are locked | `ConsoleGuard` | can send arbitrary frames or hide the service id |
-| Immobilizer / anti-theft bypass | not implemented | project limit (Dale, 2026-11-15) |
+| Immobilizer / anti-theft bypass | not implemented | project limit (maintainer, 2026-11-15) |
 
 ### Negative response codes
 

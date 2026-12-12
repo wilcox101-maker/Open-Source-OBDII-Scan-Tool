@@ -1,3 +1,17 @@
+## v0.23.22
+
+**The maintainer's real name is out of the code, data and docs; Windows x64 only.** Built and unit-tested on Linux and by GitHub Actions on Windows. GPL-3.0-or-later. Ford products only.
+
+- **Pseudonymous throughout:** code comments, the module table, the generated `docs/ENHANCED-UDS.md`, the TPMS source notes in `ford-enhanced-pids.json`, the community-db headers and the test fixtures now say "the maintainer" (handle `wilcox101-maker`). The fixtures are renamed `maintainer-*.redacted.ab/.abt`. The decode fallback profile is `DecodeProfile.MaintainerF150_2017` ("maintainer's 2017 F-150 (SYNC 1)"). The community-db key that named the owner is now `applies_to_2017_f150`. Older git history still has the name; that is not rewritten.
+- **CI guard:** a new test fails if the name appears again in any text file or file name (matched by SHA-256 of the word, so the test itself doesn't contain it; the maintainer's own rule files `AGENTS.md` and `CLAUDE.md` are exempt).
+- **Windows x64 only** (maintainer's decision, 2026-12-12): the About box no longer claims ARM64 builds. Releases are win-x64 (plus the x86 `obdcli` for 32-bit J2534 drivers).
+- No behaviour change; nothing different is sent to a vehicle.
+
+Internal: `PseudonymGuardTests` (2; mutation: adding the name to a source comment fails). `LicenceShippingTests` uses the same matcher. 1185 tests.
+
+### Windows + truck verify
+1. **Windows:** Help → About says "Windows 11 (x64)" and credits `wilcox101-maker`. Nothing else visible changes.
+
 ## v0.23.21
 
 **About box and downloads match the GPL-3.0 licence.** Built and unit-tested on Linux and by GitHub Actions on Windows. GPL-3.0-or-later. Ford products only.
@@ -77,7 +91,7 @@ Internal: `Transport/SerialReadPump` (one background thread, `Channel` queue, re
 - **Option states.** Every option of the tab is listed. **State** reads *not read* (no grid line for that address: read or import that block first; editing disabled), *read*, *changed* (a new value is pending) or *n/a (line too short)*. Info counts them.
 - **Rules are thin for now.** The built-in part-number rules are only the three already noted for the 2017 F-150 (APIM E1BT-14D205 / FL3T-14D212 → *APIM Sync 1*; BCM HU5T → *BCM (BdyCM)-old*; ABS HL34-2C219 / HL34-2D053 → *ABS (2015-2017)*), marked **Synthesized, low confidence** and still saying "confirm it's right". A cited table for more modules and model years comes later as a data-only change.
 
-Internal: `AsBuilt/DecodeTabResolver` (`TabRule` with module, DID, prefix, tab, confidence, source; `Pick` = manual → part number → `DecodeProfile.DaleF150_2017` → first tab; `TabChoice.NeedsConfirm`; `OptionStates`). `AsBuiltOptionsViewModel` takes a DID lookup (`MainViewModel` passes the identified module's DIDs), keeps manual picks per module, logs the reason. `MainWindow.xaml`: the New cell is disabled on not-read rows. Tests `DecodeTabResolverTests` (30): each known part picks its tab, F188 before F111, case/space/dash-insensitive match, no cross-module match, unknown → defaulted with "confirm it's right", not identified, DEMO parts, manual sticky, every rule names a real sheet tab for its module, the state markers. Mutations checked: no sticky pick, F111 before F188, defaulted text without "confirm it's right", rules ignoring the module, no "not read" state, no part-number normalising: each fails the tests.
+Internal: `AsBuilt/DecodeTabResolver` (`TabRule` with module, DID, prefix, tab, confidence, source; `Pick` = manual → part number → `DecodeProfile.MaintainerF150_2017` → first tab; `TabChoice.NeedsConfirm`; `OptionStates`). `AsBuiltOptionsViewModel` takes a DID lookup (`MainViewModel` passes the identified module's DIDs), keeps manual picks per module, logs the reason. `MainWindow.xaml`: the New cell is disabled on not-read rows. Tests `DecodeTabResolverTests` (30): each known part picks its tab, F188 before F111, case/space/dash-insensitive match, no cross-module match, unknown → defaulted with "confirm it's right", not identified, DEMO parts, manual sticky, every rule names a real sheet tab for its module, the state markers. Mutations checked: no sticky pick, F111 before F188, defaulted text without "confirm it's right", rules ignoring the module, no "not read" state, no part-number normalising: each fails the tests.
 
 ### Windows + truck verify
 1. **Windows (DEMO):** As-Built → read a DEMO block → Options → Refresh: Info starts with the ⚠ "defaulted … confirm it's right" line (DEMO part numbers never match). Pick another tab, Refresh: it stays. Options for other blocks show **not read** and can't be edited.

@@ -37,7 +37,7 @@ public class CommunityImportTests
     {
         var p = Db("f150-2021plus-asbuilt/features.json");
         Assert.True(CommunityDb.LoadFeatures(p).Count > 1000);
-        Assert.Contains("\"applies_to_dale_2017\":false", File.ReadAllText(p));
+        Assert.Contains("\"applies_to_2017_f150\":false", File.ReadAllText(p));
     }
 
     [Fact]

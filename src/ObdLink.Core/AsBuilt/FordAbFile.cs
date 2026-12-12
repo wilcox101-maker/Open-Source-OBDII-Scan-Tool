@@ -6,7 +6,7 @@ using System.Xml.Linq;
 namespace ObdLink.Core.AsBuilt;
 
 /// <summary>
-/// Ford "motorcraftservice.com" As-Built download (.ab). It is XML even though it has no declaration. Structure observed in a real file (Dale's 2017 F-150):
+/// Ford "motorcraftservice.com" As-Built download (.ab). It is XML even though it has no declaration. Structure observed in a real file (the maintainer's 2017 F-150):
 /// AS_BUILT_DATA/VEHICLE/{VIN, VEHICLE_DATA/DATA, PCM_MODULE/DATA[LABEL="PCM n"] (x2, identical), BCE_MODULE/DATA[LABEL="MMM-BB-LL"]/CODE x3,
 /// NODEID (text = module id, children F1xx = DID values: part numbers/serials), ERROR/{ERRORCODE,ERRORMSG}}.
 /// The format is not publicly documented by Ford; everything here was reverse-read from that one file.
@@ -28,7 +28,7 @@ public sealed class FordAbFile
     public IEnumerable<ushort> AllModules => AsBuiltModules.Union(Nodes.Keys).OrderBy(x => x);
 
     /// <summary>
-    /// [UNVERIFIED, empirical] PCM line checksum. In Dale's file every "PCM n" row satisfies last = (sum(data) + 0x10 + n) mod 256.
+    /// [UNVERIFIED, empirical] PCM line checksum. In the maintainer's file every "PCM n" row satisfies last = (sum(data) + 0x10 + n) mod 256.
     /// That is consistent with the BCE formula using a pseudo-address of 0x00-0x10-n. This holds for 9 of 9 rows, but it comes from one file only.
     /// </summary>
     public static bool PcmChecksumValid(string label, byte[] b)
