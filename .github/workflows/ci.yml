@@ -30,6 +30,12 @@ jobs:
         run: dotnet publish tools/ObdCli/ObdCli.csproj -c Release -r win-x86 --self-contained -p:PublishSingleFile=true -p:EnableCompressionInSingleFile=true -o publish/obdcli-win-x86
       - name: obdcli selftest (published win-x64 exe, simulators only)
         run: ./publish/obdcli-win-x64/obdcli.exe selftest
+      - name: Licence and notices in every download (GPL-3.0 and the Apache-2.0 / MIT notices travel with the binaries)
+        shell: pwsh
+        run: |
+          foreach ($d in 'publish/win-x64','publish/obdcli-win-x64','publish/obdcli-win-x86') {
+            Copy-Item -Path LICENSE, THIRD-PARTY-NOTICES.md -Destination $d -Force
+          }
       - name: SHA-256 checksums (builds are unsigned; see README "Checking a download")
         shell: pwsh
         run: |
