@@ -1,3 +1,16 @@
+## v0.23.21
+
+**About box and downloads match the GPL-3.0 licence.** Built and unit-tested on Linux and by GitHub Actions on Windows. GPL-3.0-or-later. Ford products only.
+
+- **About box:** the licence line now says GNU GPL v3.0 or later (it still said PolyForm Noncommercial after the relicence in #89), and the credits name only the maintainer's handle, `wilcox101-maker`.
+- **Every download carries the licence:** the app zip and both `obdcli` zips (x64, x86) now include `LICENSE` and `THIRD-PARTY-NOTICES.md` (GPL-3.0, plus the Apache-2.0 / MIT notices for the libraries and the .NET runtime). They are copied before the checksums, so `SHA256SUMS.txt` covers them.
+- No change to what is sent to a vehicle.
+
+Internal: `ci.yml` copy step; `LicenceShippingTests` (3): About text (GPL, no PolyForm, handle only), LICENSE is GPL-3, every `dotnet publish -o` folder gets both files after the last publish and before the checksums. Mutation: dropping a folder from the copy fails a test.
+
+### Windows + truck verify
+1. **Windows:** open Help → About: the licence line says GPL-3.0-or-later and the credits say `wilcox101-maker`. Unzip a CI download: `LICENSE` and `THIRD-PARTY-NOTICES.md` are next to the exe and listed in `SHA256SUMS.txt`.
+
 ## v0.23.20
 
 **A stray reply during an As-Built write or restore now ends in a read-back, as the v0.23.19 notes said it would.** Built and unit-tested on Linux and by GitHub Actions on Windows; simulators only. Source-available (PolyForm Noncommercial 1.0.0). Ford products only.
