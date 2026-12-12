@@ -4,12 +4,12 @@ using ObdLink.Core.Modules;
 using Xunit;
 namespace ObdLink.Core.Tests;
 
-/// <summary>Dale's second FORScan session (2026-10): connect/scan, DTC report, Mode 6, config report, and the vehicle .profile.</summary>
+/// <summary>The maintainer's second FORScan session (2026-10): connect/scan, DTC report, Mode 6, config report, and the vehicle .profile.</summary>
 public class Session2Tests
 {
     static string Fx(params string[] p) => File.ReadAllText(Path.Combine(new[] { AppContext.BaseDirectory, "Fixtures" }.Concat(p).ToArray()));
     static ForscanProfile Profile() => ForscanProfile.Parse(Fx("forscan", "s2-vehicle.redacted.profile"));
-    static FordAbFile Ab() => FordAbFile.Parse(Fx("ab", "dale-f150-2017.redacted.ab"));
+    static FordAbFile Ab() => FordAbFile.Parse(Fx("ab", "maintainer-f150-2017.redacted.ab"));
 
     [Fact]
     public void Scan_adapter_and_modules()

@@ -4,14 +4,14 @@ using System.Text.RegularExpressions;
 namespace ObdLink.Core.AsBuilt;
 
 /// <summary>
-/// FORScan .abt As-Built backup (one module per file). The layout was reverse-read from 6 of Dale's own files; FORScan does not document it.
+/// FORScan .abt As-Built backup (one module per file). The layout was reverse-read from 6 of the maintainer's own files; FORScan does not document it.
 /// <code>
 /// ;Block 1                 comment = sequential block INDEX (1..n). It is not the block number.
 /// 737G1G13146544558A8      MMM + block(2) + line(2) + data hex + checksum byte
 /// </code>
 /// Block and line numbers use a 2-char code holding the ORDINAL: first char 'G'+ordinal/16 (G=0, H=1, I=2…), second char = ordinal%16 in hex.
 /// Examples: "G9"=9, "GA"=10, "H0"=16, "J4"=52.
-/// The address byte used in the checksum (and in .ab labels) is BCD(ordinal), so "GA" gives 0x10. All 337 lines in Dale's 6 files validate this way; plain hex fails on every line ≥ 10.
+/// The address byte used in the checksum (and in .ab labels) is BCD(ordinal), so "GA" gives 0x10. All 337 lines in the maintainer's 6 files validate this way; plain hex fails on every line ≥ 10.
 /// Comments: ";Block 7" precedes "737G8…", so comments are a running count, and the code carries the real block number (RCM has no block 7).
 /// </summary>
 public sealed class ForscanAbtFile

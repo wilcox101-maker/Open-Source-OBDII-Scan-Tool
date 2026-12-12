@@ -6,7 +6,7 @@ using Xunit;
 namespace ObdLink.Core.Tests;
 
 /// <summary>
-/// KB-R7: no security keys or algorithms in the public repo (Dale, 2026-11-16 10:22 ET). Seed/key is user input through a
+/// KB-R7: no security keys or algorithms in the public repo (maintainer, 2026-11-16 10:22 ET). Seed/key is user input through a
 /// plug-in DLL that lives outside this repo. A mistaken commit to a public repo is permanent (history, forks), so CI fails on:
 /// a new <c>ISeedKeyProvider</c> implementation, any committed binary, a plug-in folder in the tree, or the name of the
 /// private resources repo (matched by hash, so this file doesn't name it either).

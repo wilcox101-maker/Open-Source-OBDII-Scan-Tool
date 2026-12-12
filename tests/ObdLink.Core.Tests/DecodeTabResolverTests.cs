@@ -86,10 +86,10 @@ public class DecodeTabResolverTests
     public void Unknown_part_number_defaults_to_profile_map_and_asks_to_confirm()
     {
         var c = DecodeTabResolver.Pick(0x7D0, ApimTabs, D(("F188", "ZZZZ-14D205-XX")));
-        Assert.Equal("APIM Sync 1", c.Tab); // DaleF150_2017 map
+        Assert.Equal("APIM Sync 1", c.Tab); // MaintainerF150_2017 map
         Assert.Equal(TabChoiceReason.DefaultedProfile, c.Reason);
         Assert.True(c.NeedsConfirm);
-        Assert.Equal("no part-number match — defaulted to 'APIM Sync 1' (from the Dale 2017 F-150 (SYNC 1) profile), confirm it's right", c.Why);
+        Assert.Equal("no part-number match — defaulted to 'APIM Sync 1' (from the maintainer's 2017 F-150 (SYNC 1) profile), confirm it's right", c.Why);
     }
 
     [Fact]
@@ -166,7 +166,7 @@ public class DecodeTabResolverTests
     public void Builtin_rules_agree_with_the_DecodeProfile_map()
     {
         foreach (var r in DecodeTabResolver.Rules)
-            Assert.Equal(DecodeProfile.DaleF150_2017.TabByModule[r.Module], r.Tab);
+            Assert.Equal(DecodeProfile.MaintainerF150_2017.TabByModule[r.Module], r.Tab);
     }
 
     [Theory]

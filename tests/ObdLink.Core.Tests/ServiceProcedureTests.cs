@@ -90,7 +90,7 @@ public class ServiceProcedureTests
     [Fact]
     public void Transmission_KAM_targets_the_PCM_on_a_vehicle_without_a_TCM()
     {
-        // KB-R3: Dale's 2017 F-150 has no TCM (20-module scan, factory .AB); the 6R80 is run by the PCM.
+        // KB-R3: the maintainer's 2017 F-150 has no TCM (20-module scan, factory .AB); the 6R80 is run by the PCM.
         var p = ServiceProcedures.Find("tcm-kam-reset")!;
         Assert.Equal(0x7E1u, p.TxId);
         bool? NoTcm(uint tx) => tx switch { 0x7E1 => false, 0x7E0 => true, _ => null };

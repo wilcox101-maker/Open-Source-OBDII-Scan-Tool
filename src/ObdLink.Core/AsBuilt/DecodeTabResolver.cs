@@ -33,7 +33,7 @@ public sealed record TabChoice(string? Tab, TabChoiceReason Reason, string Why, 
 
 /// <summary>
 /// W4: picks the community-sheet tab for a module from its part numbers (F188 software, F111 hardware) instead of a
-/// hard-coded per-vehicle map. Order: the user's own pick (sticky) → a part-number rule → <see cref="DecodeProfile.DaleF150_2017"/>
+/// hard-coded per-vehicle map. Order: the user's own pick (sticky) → a part-number rule → <see cref="DecodeProfile.MaintainerF150_2017"/>
 /// → the first tab. Read-only and offline: it only looks at DIDs already read by Identify vehicle.
 /// It never silently commits to a tab it can't justify: the defaulted paths say so (<see cref="TabChoice.NeedsConfirm"/>).
 /// </summary>
@@ -87,7 +87,7 @@ public static class DecodeTabResolver
             }
 
         var why = dids is null ? "module not identified (run Identify vehicle)" : "no part-number match";
-        fallback ??= DecodeProfile.DaleF150_2017;
+        fallback ??= DecodeProfile.MaintainerF150_2017;
         if (fallback.TabByModule.TryGetValue(module, out var pt) && tabs.Contains(pt))
             return new(pt, TabChoiceReason.DefaultedProfile, $"{why} — defaulted to '{pt}' (from the {fallback.Name} profile), confirm it's right");
         var first = tabs.First();

@@ -15,7 +15,7 @@ public class V032Tests
     private static PortInfo Com4 => PortEnumerator.Classify("COM4", "USB Serial Port (COM4)", @"FTDIBUS\VID_0403+PID_6015+DA1234A\0000");
 
     [Fact]
-    public void DalesCom4IsUsbFtdiAndLabeled()
+    public void MaintainersCom4IsUsbFtdiAndLabeled()
     {
         Assert.Equal(PortKind.Usb, Com4.Kind); Assert.True(Com4.IsFtdi); Assert.False(Com4.IsSimulated);
         Assert.Contains("COM4", Com4.Label); Assert.Contains("OBDLink EX / FTDI", Com4.Label);

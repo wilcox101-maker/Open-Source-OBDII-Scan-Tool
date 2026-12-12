@@ -26,7 +26,7 @@ public sealed class VehicleProfile
     public bool LooksDemo => IsDemo || Vin.EndsWith("000001", StringComparison.Ordinal) && Vin.StartsWith("1FTDEMX", StringComparison.Ordinal) || IsLegacyLogDemoVin(Vin)
         || Modules.Any(m => m.Dids != null && m.Dids.TryGetValue("F188", out var v) && v.StartsWith("DEMO", StringComparison.OrdinalIgnoreCase));
 
-    // v0.3.4 and earlier, the log-based DEMO simulator reported a masked VIN whose tail came from Dale's truck.
+    // v0.3.4 and earlier, the log-based DEMO simulator reported a masked VIN whose tail came from the maintainer's truck.
     // Only its SHA-256 is kept so the tail no longer appears in the source, but those old profiles still show [DEMO].
     private const string LegacyLogDemoVinSha256 = "3769afa8825ce091acffb966eb0021e318402571c8d7aaf6ae93e5ed3de479c2";
     public static bool IsLegacyLogDemoVin(string vin) => vin.Length == 17 && vin.StartsWith("XXXXXXXXXXX", StringComparison.Ordinal)

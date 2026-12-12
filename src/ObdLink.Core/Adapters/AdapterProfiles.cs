@@ -25,7 +25,7 @@ public enum AdapterCapabilities
 /// - Chip IDs and product names: the OBDLink FRPM device table lists STN2230/2231/2232 as "OBDLink EX, USB w/ support for MS CAN"
 ///   and STN2255/2256 as "OBDLink MX+, Bluetooth w/ MS CAN and SW CAN" [VERIFIED-DOC].
 /// - The EX defaulting to 115200 bps: ScanTool support article ("Baud rate is set to 115.2 Kbps" + FORScan "Auto-increase") [VERIFIED-DOC].
-/// - 2,000,000 bps for the EX: seen in Dale's FORScan log after FORScan's auto-increase [VERIFIED-FROM-LOG]. It is not the power-on default.
+/// - 2,000,000 bps for the EX: seen in the maintainer's FORScan log after FORScan's auto-increase [VERIFIED-FROM-LOG]. It is not the power-on default.
 /// - J1850 PWM/VPW on the EX and MX+: the FORScan compatibility table lists "Ford SCP/J1850 PWM: Yes" for both.
 ///   VPW is [UNVERIFIED] on the EX (not used by this app).
 /// - Timeouts are engineering estimates [UNVERIFIED]; tune them using the logged round-trip times.

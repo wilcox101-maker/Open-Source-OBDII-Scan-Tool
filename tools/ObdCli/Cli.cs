@@ -451,7 +451,7 @@ public static class Cli
         var all = FeatureOption.LoadF150_2015_2020().Where(x => addrs.Contains(x.Address)).ToList();
         var tabs = all.Select(x => x.Tab).Distinct().OrderBy(x => x).ToList();
         var module = abt.Lines[0].Address.Module;
-        var tab = a.Get("tab") ?? (DecodeProfile.DaleF150_2017.TabByModule.TryGetValue(module, out var pt) && tabs.Contains(pt) ? pt : tabs.FirstOrDefault());
+        var tab = a.Get("tab") ?? (DecodeProfile.MaintainerF150_2017.TabByModule.TryGetValue(module, out var pt) && tabs.Contains(pt) ? pt : tabs.FirstOrDefault());
         if (tab is not null && !tabs.Contains(tab)) throw new FormatException($"Tab '{tab}' has no options for this file. Tabs: {string.Join(" | ", tabs)}");
         var opts = all.Where(x => x.Tab == tab).ToList();
         var byAddr = abt.Lines.ToDictionary(l => l.Address.ToString());

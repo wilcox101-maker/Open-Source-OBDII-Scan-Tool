@@ -67,7 +67,7 @@ public sealed class EnhancedPidTable
     /// <summary>v0.3.4: a Data\pids file written by an older version keeps the user's edits but gains new built-in entries (e.g. "oss") in memory.</summary>
     /// <summary>Only keys added after v0.2.0 are merged, so entries a user deliberately deleted stay deleted.</summary>
     public static readonly IReadOnlySet<string> AddedLater = new HashSet<string>(StringComparer.OrdinalIgnoreCase) { "oss" };
-    /// <summary>Stock DIDs Dale verified. A user file that still has that DID is treated as verified. A changed DID is left alone. OSS 1E13 is not here.</summary>
+    /// <summary>Stock DIDs the maintainer verified. A user file that still has that DID is treated as verified. A changed DID is left alone. OSS 1E13 is not here.</summary>
     public static readonly IReadOnlyDictionary<string, string> VerifiedStockDids = new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase)
     {
         ["tpms_lf"] = "2813", ["tpms_rf"] = "2814", ["tpms_rr"] = "2815", ["tpms_lr"] = "2816",

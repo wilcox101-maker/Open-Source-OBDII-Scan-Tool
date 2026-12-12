@@ -13,7 +13,7 @@ public enum SimWriteReply { Positive, PendingThenPositive, PendingOnly, NoReply,
 public sealed class SimulatedAdapter
 {
     /// <summary>
-    /// Which adapter to imitate. The EX ID strings are copied from Dale's FORScan log ("OBDLink EX r2.2.1 STN2231 v5.10.3", later "v5.13.0" in the 2026-10 session). FORScan prints a composite string; the raw STI/STDI replies are NOT captured, so the split into STI and STDI is [UNVERIFIED].
+    /// Which adapter to imitate. The EX ID strings are copied from the maintainer's FORScan log ("OBDLink EX r2.2.1 STN2231 v5.10.3", later "v5.13.0" in the 2026-10 session). FORScan prints a composite string; the raw STI/STDI replies are NOT captured, so the split into STI and STDI is [UNVERIFIED].
     /// The MX+ strings are SYNTHETIC; the exact STDI text of a real MX+ is [UNVERIFIED].
     /// </summary>
     public SimProfile Profile { get; set; } = SimProfile.MxPlus;
@@ -463,7 +463,7 @@ public sealed class SimulatedAdapter
     }
 
     /// <summary>
-    /// Builds a simulator from Dale's FORScan 2017 F-150 logs: modules listed as found (only those with
+    /// Builds a simulator from the maintainer's FORScan 2017 F-150 logs: modules listed as found (only those with
     /// a known address in the table) and their DTCs. FORScan "C1034:78-AB" is encoded as UDS DTC bytes
     /// [J2012 2 bytes][FTB 0x78] with status 0xAB. Reading "-AB" as the UDS status byte is an assumption,
     /// but it fits the values seen (08, 48, 68, 6C, AB, C8 are all valid status masks).

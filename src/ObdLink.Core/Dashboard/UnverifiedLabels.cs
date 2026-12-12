@@ -1,7 +1,7 @@
 namespace ObdLink.Core.Dashboard;
 
 /// <summary>
-/// Visible "UNVERIFIED" wording for Ford Mode 22 values that Dale has not confirmed on the truck.
+/// Visible "UNVERIFIED" wording for Ford Mode 22 values that the maintainer has not confirmed on the truck.
 /// Tire-pressure DIDs 2813-2816 are verified and must not go through <see cref="Mark"/> with verified false.
 /// Gear DID 1E12 and OSS DID 1E13 stay unverified; do not invent a replacement DID and call it verified.
 /// </summary>

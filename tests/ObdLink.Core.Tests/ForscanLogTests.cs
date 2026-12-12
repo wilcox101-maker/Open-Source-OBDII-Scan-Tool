@@ -9,7 +9,7 @@ using Xunit;
 
 namespace ObdLink.Core.Tests;
 
-/// <summary>Replays Dale's real FORScan logs from his 2017 F-150 (VIN redacted, last 6 kept).</summary>
+/// <summary>Replays the maintainer's real FORScan logs from their 2017 F-150 (VIN redacted, last 6 kept).</summary>
 public class ForscanLogTests
 {
     static string Fx(string n) => File.ReadAllText(Path.Combine(AppContext.BaseDirectory, "Fixtures", "forscan", n));
@@ -98,7 +98,7 @@ public class ForscanLogTests
         Assert.Contains(dtcs, x => x.Display == "B1438-03");
     }
 
-    [Theory]  // examples from Livnitup's FORScan guide (docx Dale uploaded)
+    [Theory]  // examples from Livnitup's FORScan guide (docx the maintainer uploaded)
     [InlineData("726-16-02 0101 0101 0049")]
     [InlineData("740-13-01 005B")]
     public void Guide_checksum_examples_valid(string l) => Assert.True(AsBuiltLine.Parse(l).ChecksumValid);
