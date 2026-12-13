@@ -1,13 +1,12 @@
 # Rules for AI collaborators — OBD-II Scan Tool
 
 The owner owns the project. This file sets the collaboration rules and the project's place in the org;
-project detail lives in [`README.md`](README.md) and [`PLAN.md`](PLAN.md).
+project detail lives in [`README.md`](README.md) and [`PLAN.md`](PLAN.md). Rules shared by every project (order of work, evidence, letters, git,
+sessions, lessons learned): Claudius-Maximus `docs/agent-rules.md`; this file's hard rules win.
 
 ## Place in the org
 - **The owner** — owner.
-- **Claudius Maximus** — general overseer of all of the owner's interconnected projects; works for the owner
-  only. It may act on behalf of any agent here (owner, manager, engineers, helpers): read, branch,
-  push, comment, and open or merge PRs within this file's rules. What is reserved for the owner stays the owner's.
+- **Claudius Maximus** — overseer; may act for any agent here within this file's rules.
 - A **standalone project** (not under the Redux Manager). Shared support from **Custom Hardware Design**.
 - Roles: **OSPE** — OBD-II Senior Programming Engineer (main code base) · **OUIE** — OBD-II User
   Interface Engineer (main UI code).

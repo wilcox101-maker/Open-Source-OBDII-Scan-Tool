@@ -1,6 +1,10 @@
 ## What and why
 
 
+## Source basis
+<!-- Source first (2026-12-13): the published spec, adapter reference, service information or captured traffic this
+     rests on, and how another tool handles it. -->
+
 ## How it was checked
 - [ ] CI green (build + tests)
 - [ ] Simulator / DEMO run, or truck check (say which)
