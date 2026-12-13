@@ -27,4 +27,7 @@ project detail lives in [`README.md`](README.md) and [`PLAN.md`](PLAN.md).
 - **The owner decides** anything irreversible or anything that writes to the vehicle, and the rule files
   (`AGENTS.md`, `CLAUDE.md`). Writing config or flashing can make a vehicle inoperable — back up first.
 - **No secrets, ever.** No tokens, keys or credentials in the tree.
+- **Source first** (the owner, 2026-12-13): before any test, vehicle session, fix or design choice, read the primary
+  source (published specs such as ISO 14229 / SAE J1979, STN/ELM327 command references, Ford service information,
+  captured traffic, upstream code) and check how other tools solved it; cite both. Nothing that rests on a guess runs.
 - **Brevity:** result first, at most 5 lines unless the work needs more.
